@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy lab · The cost of paying in West Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="lab" data-title-key="nav.lab">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="index.html">e&#8209;CFA<span>·</span>UEMOA</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html" data-i18n="nav.home">home</a>
+      <a href="costs.html" data-i18n="nav.costs">your costs</a>
+      <a href="saving.html" data-i18n="nav.saving">saving</a>
+      <a href="lab.html" aria-current="page" data-i18n="nav.lab">policy lab</a>
+      <a href="method.html" data-i18n="nav.method">method</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <p class="kicker" data-i18n="lab.kicker"></p>
+    <h1 data-i18n="lab.h1"></h1>
+    <p class="standfirst" data-i18n="lab.standfirst"></p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-panel="cap" data-i18n="lab.tab1"></button>
+    <button class="tab" role="tab" data-panel="adoption" data-i18n="lab.tab2"></button>
+    <button class="tab" role="tab" data-panel="breakeven" data-i18n="lab.tab3"></button>
+    <button class="tab" role="tab" data-panel="compare" data-i18n="lab.tab4"></button>
+  </div>
+
+  <!-- ============================================== holding cap -->
+  <section class="panel" id="cap" role="tabpanel">
+    <h2 data-i18n="lab.t1.h"></h2>
+    <p data-i18n="lab.t1.p"></p>
+
+    <div class="card">
+      <div class="field" style="margin-bottom:6px">
+        <label for="cap-slider"><span data-i18n="lab.t1.cap"></span> · <b id="cap-value" class="readout">—</b></label>
+        <input type="range" id="cap-slider" min="25000" max="1000000" step="25000" value="300000">
+      </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="stat">
+        <p class="stat-label" data-i18n="lab.t1.holding"></p>
+        <p class="stat-value" id="cap-holding">—</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label" data-i18n="lab.t1.binding"></p>
+        <p class="stat-value" id="cap-binding">—</p>
+      </div>
+      <div class="stat is-cost">
+        <p class="stat-label" data-i18n="lab.t1.exposure"></p>
+        <p class="stat-value" id="cap-exposure">—</p>
+      </div>
+    </div>
+
+    <figure>
+      <div id="cap-chart"></div>
+      <figcaption data-i18n="lab.t1.chart.capcap"></figcaption>
+    </figure>
+
+    <h2 data-i18n="lab.t1.calib.h"></h2>
+    <table>
+      <tbody>
+        <tr><td data-i18n="lab.t1.calib.income"></td><td class="num" id="cal-income">—</td></tr>
+        <tr><td data-i18n="lab.t1.calib.use"></td><td class="num" id="cal-use">—</td></tr>
+        <tr class="is-highlight"><td data-i18n="lab.t1.calib.paper"></td><td class="num" id="cal-paper">—</td></tr>
+      </tbody>
+    </table>
+    <p class="readout"><span data-i18n="lab.t1.calib.paper"></span> ÷ <span data-i18n="lab.t1.calib.income"></span> = <b id="cal-mult">—</b></p>
+    <p data-i18n="lab.t1.calib.p"></p>
+
+    <h2 data-i18n="lab.t1.sources.h"></h2>
+    <p data-i18n="lab.t1.sources.p"></p>
+    <figure>
+      <div id="cap-stack"></div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--laterite)"></span><span data-i18n="lab.t1.src.dep"></span></span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--ochre)"></span><span data-i18n="lab.t1.src.inf"></span></span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--sage)"></span><span data-i18n="lab.t1.src.new"></span></span>
+      </div>
+    </figure>
+    <p class="readout"><span data-i18n="lab.t1.lending"></span>: <b id="cap-lending">—</b></p>
+    <p class="note">
+      Bouis et al. (2024): a deposit drain reduces lending only to the extent
+      it is not absorbed by banks' own excess reserves or offset by
+      central-bank operations. The ECB's own simulation found roughly 82% of
+      maximum outflows replaced from banks' excess reserves at a 3,000 EUR
+      limit, which is the basis for the offset assumed here.
+    </p>
+  </section>
+
+  <!-- ============================================== adoption -->
+  <section class="panel" id="adoption" role="tabpanel">
+    <h2 data-i18n="lab.t2.h"></h2>
+    <p data-i18n="lab.t2.p"></p>
+
+    <div class="grid grid-3">
+      <div class="stat">
+        <p class="stat-label">Wallets implied for WAEMU at the eNaira rate</p>
+        <p class="stat-value" id="ad-enaira-wallets">—</p>
+      </div>
+      <div class="stat is-cost">
+        <p class="stat-label">Of those, users who would transact</p>
+        <p class="stat-value" id="ad-enaira-active">—</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">The paper's assumption, as a multiple</p>
+        <p class="stat-value" id="ad-mult">—</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <div class="field" style="margin-bottom:6px">
+        <label for="ad-slider"><span data-i18n="lab.t2.rate"></span> · <b id="ad-value" class="readout">—</b></label>
+        <input type="range" id="ad-slider" min="80" max="513" step="1" value="513">
+      </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="stat is-cost">
+        <p class="stat-label" data-i18n="lab.t2.exposure"></p>
+        <p class="stat-value" id="ad-exposure">—</p>
+      </div>
+      <div class="stat is-cost">
+        <p class="stat-label" data-i18n="lab.t2.informal"></p>
+        <p class="stat-value" id="ad-informal">—</p>
+      </div>
+      <div class="stat is-good">
+        <p class="stat-label" data-i18n="lab.t2.active"></p>
+        <p class="stat-value" id="ad-active">—</p>
+      </div>
+    </div>
+
+    <figure>
+      <div id="ad-chart"></div>
+      <div class="legend" id="ad-legend"></div>
+      <figcaption data-i18n="lab.t2.chart.sweepcap"></figcaption>
+    </figure>
+
+    <h2 data-i18n="lab.t2.chart.tornado"></h2>
+    <figure>
+      <div id="tornado-chart"></div>
+      <figcaption data-i18n="lab.t2.chart.tornadocap"></figcaption>
+    </figure>
+
+    <h2 data-i18n="lab.t2.mc.h"></h2>
+    <p data-i18n="lab.t2.mc.p"></p>
+    <figure>
+      <div id="mc-chart"></div>
+      <figcaption data-i18n="lab.t2.mc.chart"></figcaption>
+    </figure>
+    <div class="grid grid-3">
+      <div class="stat">
+        <p class="stat-label" data-i18n="lab.t2.mc.median"></p>
+        <p class="stat-value" id="mc-median">—</p>
+      </div>
+      <div class="stat is-cost">
+        <p class="stat-label" data-i18n="lab.t2.mc.p95"></p>
+        <p class="stat-value" id="mc-p95">—</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label" data-i18n="lab.t2.mc.point"></p>
+        <p class="stat-value" id="mc-point">—</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== break-even -->
+  <section class="panel" id="breakeven" role="tabpanel">
+    <h2 data-i18n="lab.t3.h"></h2>
+    <p data-i18n="lab.t3.p"></p>
+
+    <div class="card">
+      <div class="field" style="margin-bottom:6px">
+        <label for="be-slider"><span data-i18n="lab.t3.cost"></span> · <b id="be-cost" class="readout">—</b></label>
+        <input type="range" id="be-slider" min="0" max="4" step="1" value="2">
+        <p class="hint">
+          No published WAEMU pilot cost exists. The slider spans 5,000 to
+          50,000 million XOF so the conclusion can be read against any
+          assumption rather than one.
+        </p>
+      </div>
+    </div>
+
+    <div class="stat is-good" style="margin-top:20px;max-width:320px">
+      <p class="stat-label" data-i18n="lab.t3.ceiling"></p>
+      <p class="stat-value" id="be-ceiling">—</p>
+      <p class="stat-sub" data-i18n="lab.t3.ceiling.sub"></p>
+    </div>
+
+    <table id="be-table" style="margin-top:24px">
+      <thead>
+        <tr>
+          <th data-i18n="lab.t3.th.scenario"></th>
+          <th class="num" data-i18n="lab.t3.th.adopters"></th>
+          <th class="num" data-i18n="lab.t3.th.required"></th>
+          <th data-i18n="lab.t3.th.verdict"></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="card">
+      <p class="card-title" data-i18n="lab.t3.honest.h"></p>
+      <p class="small" data-i18n="lab.t3.honest.p"></p>
+    </div>
+  </section>
+
+  <!-- ============================================== compare -->
+  <section class="panel" id="compare" role="tabpanel">
+    <h2 data-i18n="lab.t4.h"></h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="lab.t4.th.criterion"></th>
+          <th data-i18n="lab.t4.th.status"></th>
+          <th data-i18n="lab.t4.th.pilot"></th>
+          <th data-i18n="lab.t4.th.unrestricted"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-i18n="lab.t4.c1"></td>
+          <td class="small" data-i18n="lab.t4.c1.a"></td>
+          <td class="small" data-i18n="lab.t4.c1.b"></td>
+          <td class="small" data-i18n="lab.t4.c1.c"></td>
+        </tr>
+        <tr>
+          <td data-i18n="lab.t4.c2"></td>
+          <td class="small" data-i18n="lab.t4.c2.a"></td>
+          <td class="small" data-i18n="lab.t4.c2.b"></td>
+          <td class="small" data-i18n="lab.t4.c2.c"></td>
+        </tr>
+        <tr>
+          <td data-i18n="lab.t4.c3"></td>
+          <td class="small" data-i18n="lab.t4.c3.a"></td>
+          <td class="small" data-i18n="lab.t4.c3.b"></td>
+          <td class="small" data-i18n="lab.t4.c3.c"></td>
+        </tr>
+        <tr>
+          <td data-i18n="lab.t4.c4"></td>
+          <td class="small" data-i18n="lab.t4.c4.a"></td>
+          <td class="small" data-i18n="lab.t4.c4.b"></td>
+          <td class="small" data-i18n="lab.t4.c4.c"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 data-i18n="lab.t4.ce.h"></h2>
+    <p data-i18n="lab.t4.ce.p"></p>
+
+    <figure>
+      <div id="ce-chart"></div>
+      <figcaption data-i18n="lab.t4.ce.chart"></figcaption>
+    </figure>
+
+    <p class="readout">
+      <span data-i18n="lab.t4.ce.a"></span>: <b id="ce-a">—</b> ·
+      <span data-i18n="lab.t4.ce.b"></span>: <b id="ce-b">—</b> ·
+      <b id="ce-ratio">—</b>
+    </p>
+    <p class="note" id="ce-caveat"></p>
+
+    <h2 data-i18n="lab.t4.rec.h"></h2>
+    <p class="lede" data-i18n="lab.t4.rec.p"></p>
+
+    <h3 data-i18n="lab.t4.rec.change.h"></h3>
+    <p data-i18n="lab.t4.rec.change.p"></p>
+
+    <p class="source-line">
+      All figures from analysis/analysis.py · <a href="method.html" data-i18n="nav.method"></a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span data-i18n="footer.course"></span>
+    <span data-i18n="footer.author"></span>
+    <span data-i18n="footer.disclaimer"></span>
+  </div>
+</footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
