@@ -1,0 +1,126 @@
+{
+  "_comment": [
+    "Two layers, deliberately separated.",
+    "",
+    "The REGULATED layer comes from a dated BCEAO communique. It is stable,",
+    "citable, and applies to every participant. Treat it as authoritative but",
+    "verify against the communique itself before relying on it.",
+    "",
+    "The OPERATOR layer is what individual providers actually charge. It moves",
+    "with promotions and competition, so every row carries needs_verification",
+    "and last_verified. The interface shows a provenance chip for any number",
+    "that depends on this layer, and lets the user override a rate with what",
+    "they were actually charged. Stale and disclosed beats stale and hidden."
+  ],
+
+  "schema_version": 1,
+  "currency": "XOF",
+  "updated": "2026-12-01",
+
+  "regulated": {
+    "pi_spi": {
+      "label": "PI-SPI (BCEAO interoperable instant payment platform)",
+      "effective_from": "2026-11-02",
+      "status": "observed",
+      "source": "BCEAO communique of 2 October 2026, as reported by Ecofin Agency and Financial Afrik",
+      "source_url": "https://www.ecofinagency.com/news/0510-59448-from-free-transfers-to-cfaf-8-000-bceao-reworks-its-instant-payment-promise",
+      "last_verified": "2026-12-01",
+      "needs_verification": false,
+      "rules": {
+        "send_free_threshold_daily_xof": 8000,
+        "threshold_basis": "cumulative per user, per day, per participant",
+        "threshold_unlimited_operations": true,
+        "send_fee_ceiling_above_threshold": 0.008,
+        "send_fee_ceiling_is_pre_tax": true,
+        "receive_fee": 0.0,
+        "receive_limit": null,
+        "routing_mandatory_from": "2026-11-02",
+        "cross_border_same_terms_from": "2027-06-01"
+      },
+      "ambiguity": {
+        "issue": "How the charge applies to the transaction that crosses the daily threshold is not settled by available reporting.",
+        "readings": ["excess", "full"],
+        "default": "excess",
+        "note": "The interface exposes both so the user can see the range rather than a false point estimate."
+      },
+      "bceao_estimate_share_free": 0.75,
+      "participants_authorised": 175,
+      "participants_as_of": "2026-09-30",
+      "people_with_access": 38000000,
+      "access_as_of": "2026-10"
+    }
+  },
+
+  "operators": [
+    {
+      "id": "generic_ceiling",
+      "name": "Any PI-SPI participant, at the regulatory ceiling",
+      "countries": ["BJ", "BF", "CI", "GW", "ML", "NE", "SN", "TG"],
+      "status": "regulated_ceiling",
+      "needs_verification": false,
+      "last_verified": "2026-12-01",
+      "send_fee_above_threshold": 0.008,
+      "withdraw_fee": null,
+      "note": "The worst lawful case. Use this when you do not know your provider's grid."
+    },
+    {
+      "id": "wave_sn",
+      "name": "Wave (Senegal)",
+      "countries": ["SN"],
+      "status": "unverified",
+      "needs_verification": true,
+      "last_verified": null,
+      "send_fee_above_threshold": 0.01,
+      "withdraw_fee": 0.0,
+      "note": "PLACEHOLDER. Wave built its position on a 1% send fee with free deposits and withdrawals, and joined PI-SPI in 2026. Confirm the current Senegal grid before use.",
+      "source_hint": "Wave published tariff page; GSMA, Disruption vs sustainability (2024)"
+    },
+    {
+      "id": "orange_sn",
+      "name": "Orange Money (Senegal)",
+      "countries": ["SN"],
+      "status": "unverified",
+      "needs_verification": true,
+      "last_verified": null,
+      "send_fee_above_threshold": 0.008,
+      "withdraw_fee": 0.0,
+      "note": "PLACEHOLDER. Orange cut send fees to match Wave after 2021. Confirm the current grid.",
+      "source_hint": "Orange Money Senegal published tariff grid"
+    },
+    {
+      "id": "wave_ci",
+      "name": "Wave (Cote d'Ivoire)",
+      "countries": ["CI"],
+      "status": "unverified",
+      "needs_verification": true,
+      "last_verified": null,
+      "send_fee_above_threshold": 0.0,
+      "withdraw_fee": 0.01,
+      "note": "PLACEHOLDER, and note the reversal: in Cote d'Ivoire sending is largely free and withdrawing cash carries the fee, the opposite of Senegal. This is why a single regional rate is misleading.",
+      "source_hint": "Wave Cote d'Ivoire published tariff page"
+    },
+    {
+      "id": "orange_ci",
+      "name": "Orange Money (Cote d'Ivoire)",
+      "countries": ["CI"],
+      "status": "unverified",
+      "needs_verification": true,
+      "last_verified": null,
+      "send_fee_above_threshold": 0.008,
+      "withdraw_fee": 0.015,
+      "note": "PLACEHOLDER. Tiered grids vary by amount band; a flat rate is an approximation.",
+      "source_hint": "Orange Money Cote d'Ivoire published tariff grid"
+    }
+  ],
+
+  "countries": [
+    { "code": "SN", "name_en": "Senegal", "name_fr": "Sénégal" },
+    { "code": "CI", "name_en": "Côte d'Ivoire", "name_fr": "Côte d'Ivoire" },
+    { "code": "BJ", "name_en": "Benin", "name_fr": "Bénin" },
+    { "code": "BF", "name_en": "Burkina Faso", "name_fr": "Burkina Faso" },
+    { "code": "GW", "name_en": "Guinea-Bissau", "name_fr": "Guinée-Bissau" },
+    { "code": "ML", "name_en": "Mali", "name_fr": "Mali" },
+    { "code": "NE", "name_en": "Niger", "name_fr": "Niger" },
+    { "code": "TG", "name_en": "Togo", "name_fr": "Togo" }
+  ]
+}
