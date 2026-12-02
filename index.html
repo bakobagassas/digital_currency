@@ -3,17 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The cost of paying in West Africa</title>
-<meta name="description" content="What a transfer costs in the WAEMU under the PI-SPI schedule in force since 2 November 2026, and whether a retail e-CFA would do better than changing the price.">
+<title>Does West Africa need a digital CFA franc?</title>
+<meta name="description" content="Whether a capped retail e-CFA would add anything beyond the payment systems the BCEAO has already built, argued from three published datasets.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="The cost of paying in West Africa">
-<meta property="og:title" content="The cost of paying in West Africa">
-<meta property="og:description" content="What a transfer actually costs in the WAEMU under the PI-SPI schedule, and whether a retail e-CFA would beat simply changing the price.">
+<meta property="og:site_name" content="Does West Africa need a digital CFA franc?">
+<meta property="og:title" content="Does West Africa need a digital CFA franc?">
+<meta property="og:description" content="Whether a capped retail e-CFA would add anything beyond the payment systems the BCEAO has already built, argued from three published datasets.">
 <meta property="og:locale" content="en">
 <meta property="og:locale:alternate" content="fr">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="The cost of paying in West Africa">
-<meta name="twitter:description" content="What a transfer actually costs in the WAEMU under the PI-SPI schedule, and whether a retail e-CFA would beat simply changing the price.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -28,111 +26,125 @@
       <span class="brand-name">e&#8209;CFA<em>&middot;</em>UEMOA</span>
     </a>
     <nav class="topnav" aria-label="Pages">
-      <a href="index.html" aria-current="page" data-i18n="nav.home">home</a>
-      <a href="costs.html" data-i18n="nav.costs">your costs</a>
-      <a href="saving.html" data-i18n="nav.saving">saving</a>
-      <a href="lab.html" data-i18n="nav.lab">policy lab</a>
-      <a href="method.html" data-i18n="nav.method">method</a>
+      <a href="index.html" aria-current="page" data-i18n="nav.home"></a>
+      <a href="background.html" data-i18n="nav.background"></a>
+      <a href="findings.html" data-i18n="nav.findings"></a>
+      <a href="conclusion.html" data-i18n="nav.conclusion"></a>
+      <a href="costs.html" data-i18n="nav.costs"></a>
+      <a href="saving.html" data-i18n="nav.saving"></a>
+      <a href="method.html" data-i18n="nav.method"></a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="en" aria-pressed="true">EN</button>
       <button data-lang="fr" aria-pressed="false">FR</button>
     </div>
-    <a class="cta" href="lab.html" data-i18n="nav.cta">Open the policy lab</a>
+    <a class="cta" href="findings.html" data-i18n="nav.cta"></a>
   </div>
 </header>
-<noscript><p class="note is-accent" style="margin:20px 32px">This page works out fees and model results in your browser, so it needs JavaScript switched on. With it off you can still read the written argument, the sources and the method, but the calculators and charts will be blank.</p></noscript>
+<noscript><p class="note is-accent" style="margin:20px 32px">The written argument, the charts and every source note on this site are plain HTML and work without JavaScript. The four PI-SPI figures below, the language switch and the fee calculator do not.</p></noscript>
 
 <main>
   <div class="wrap">
     <p class="kicker" data-i18n="idx.kicker"></p>
     <h1 data-i18n="idx.h1"></h1>
     <p class="standfirst" data-i18n="idx.standfirst"></p>
+
+    <div class="card">
+      <h2 style="margin-top:0" data-i18n="idx.finding.h"></h2>
+      <p data-i18n="idx.finding.p"></p>
+    </div>
   </div>
 
   <div class="wrap-wide">
-    <div class="grid g2">
-      <a class="door" href="costs.html">
+    <div class="grid doors">
+      <a class="door" href="background.html">
         <span class="num" data-i18n="idx.door1.num"></span>
         <h2 data-i18n="idx.door1.h"></h2>
         <p data-i18n="idx.door1.p"></p>
         <span class="go" data-i18n="idx.door1.go"></span>
       </a>
-      <a class="door" href="lab.html">
+      <a class="door" href="findings.html">
         <span class="num" data-i18n="idx.door2.num"></span>
         <h2 data-i18n="idx.door2.h"></h2>
         <p data-i18n="idx.door2.p"></p>
         <span class="go" data-i18n="idx.door2.go"></span>
       </a>
+      <a class="door" href="costs.html">
+        <span class="num" data-i18n="idx.door3.num"></span>
+        <h2 data-i18n="idx.door3.h"></h2>
+        <p data-i18n="idx.door3.p"></p>
+        <span class="go" data-i18n="idx.door3.go"></span>
+      </a>
+      <a class="door" href="conclusion.html">
+        <span class="num" data-i18n="idx.door4.num"></span>
+        <h2 data-i18n="idx.door4.h"></h2>
+        <p data-i18n="idx.door4.p"></p>
+        <span class="go" data-i18n="idx.door4.go"></span>
+      </a>
     </div>
-
-    <h2 data-i18n="idx.ctx.h"></h2>
-    <div class="wrap"><p data-i18n="idx.ctx.p"></p></div>
-
-    <div class="grid g3" style="margin:24px 0 8px">
-      <div class="statbox stat"><p class="label" data-i18n="idx.stat1.label"></p>
-        <p class="value" id="s1">&mdash;</p><p class="foot" data-i18n="idx.stat1.sub"></p></div>
-      <div class="statbox stat"><p class="label" data-i18n="idx.stat2.label"></p>
-        <p class="value" id="s2">&mdash;</p><p class="foot" data-i18n="idx.stat2.sub"></p></div>
-      <div class="statbox stat good"><p class="label" data-i18n="idx.stat3.label"></p>
-        <p class="value" id="s3">&mdash;</p><p class="foot" data-i18n="idx.stat3.sub"></p></div>
-      <div class="statbox stat cost"><p class="label" data-i18n="idx.stat4.label"></p>
-        <p class="value" id="s4">&mdash;</p><p class="foot" data-i18n="idx.stat4.sub"></p></div>
-    </div>
-  </div>
-
-
-  <div class="wrap-wide">
-    <h2 data-i18n="idx.map.h"></h2>
-    <div class="wrap"><p data-i18n="idx.map.p"></p></div>
-    <figure>
-      <svg viewBox="0 0 680 372" role="img" aria-labelledby="map-t map-d">
-        <title id="map-t">The eight member states of the WAEMU</title>
-        <desc id="map-d">A schematic showing Senegal, Guinea-Bissau, Mali, Burkina Faso, Niger,
-          Cote d'Ivoire, Togo and Benin arranged in roughly their real positions relative to one
-          another, inside a boundary marking the monetary union. Positions are indicative; this is
-          not a survey map.</desc>
-        <text x="20" y="24" class="map-title">WAEMU &middot; one currency, one central bank, one instant-payment rail</text>
-        <rect x="20" y="40" width="600" height="308" rx="16" class="map-union"/>
-
-        <g class="map-c"><rect x="60"  y="118" width="110" height="52" rx="8"/>
-          <text x="115" y="148">Senegal</text></g>
-        <g class="map-c"><rect x="48"  y="194" width="122" height="46" rx="8"/>
-          <text x="109" y="221">Guinea-Bissau</text></g>
-        <g class="map-c"><rect x="205" y="78"  width="130" height="56" rx="8"/>
-          <text x="270" y="110">Mali</text></g>
-        <g class="map-c"><rect x="470" y="82"  width="120" height="52" rx="8"/>
-          <text x="530" y="112">Niger</text></g>
-        <g class="map-c"><rect x="320" y="168" width="135" height="52" rx="8"/>
-          <text x="387" y="198">Burkina Faso</text></g>
-        <g class="map-c"><rect x="195" y="258" width="135" height="52" rx="8"/>
-          <text x="262" y="288">C&ocirc;te d&rsquo;Ivoire</text></g>
-        <g class="map-c"><rect x="355" y="260" width="76"  height="52" rx="8"/>
-          <text x="393" y="290">Togo</text></g>
-        <g class="map-c"><rect x="448" y="258" width="90"  height="52" rx="8"/>
-          <text x="493" y="288">Benin</text></g>
-
-        <text x="598" y="330" class="map-note" text-anchor="end">Positions indicative, not to scale</text>
-      </svg>
-      <figcaption data-i18n="idx.map.cap"></figcaption>
-    </figure>
   </div>
 
   <div class="wrap">
-    <h2 data-i18n="idx.bridge.h"></h2>
-    <p data-i18n="idx.bridge.p"></p>
-    <h2 data-i18n="idx.finding.h"></h2>
-    <p class="standfirst" data-i18n="idx.finding.p"></p>
-    <p class="small muted">BCEAO communiqu&eacute;, 2 October 2026 &middot; Commission Bancaire de l&rsquo;UMOA, Rapport annuel 2025
-      &middot; Ree (2023) IMF WP/23/104 &middot; Eurostat nama_10_pc &middot; IMF PR26/166</p>
+    <h2 data-i18n="idx.stats.h"></h2>
+    <p data-i18n="idx.stats.p"></p>
+  </div>
+  <div class="wrap-wide">
+    <div class="grid g3">
+        <div class="statbox stat">
+          <p class="value" id="s1">&mdash;</p>
+          <p class="label" data-i18n="idx.s1"></p>
+        </div>
+        <div class="statbox stat">
+          <p class="value" id="s2">&mdash;</p>
+          <p class="label" data-i18n="idx.s2"></p>
+        </div>
+        <div class="statbox stat">
+          <p class="value" id="s3">&mdash;</p>
+          <p class="label" data-i18n="idx.s3"></p>
+        </div>
+        <div class="statbox stat">
+          <p class="value" id="s4">&mdash;</p>
+          <p class="label" data-i18n="idx.s4"></p>
+        </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2 data-i18n="idx.terms.h"></h2>
+    <p data-i18n="idx.terms.p"></p>
+
+    <h2 data-i18n="idx.map.h"></h2>
+    <p data-i18n="idx.map.p"></p>
+  </div>
+  <div class="wrap-wide">
+    <svg class="mapsvg" viewBox="0 0 920 470" role="img"
+         aria-label="Schematic layout of the eight WAEMU member states: Mali and Niger to the north, Senegal and Guinea-Bissau to the west, Burkina Faso in the centre, and Cote d'Ivoire, Togo and Benin to the south.">
+      <title>The eight WAEMU member states, placed schematically</title>
+      <rect class="map-union" x="14" y="24" width="892" height="422" rx="18"/>
+      <text class="map-title" x="34" y="18">WAEMU / UEMOA &mdash; eight states, one currency, one central bank</text>
+      <g class="map-c">
+        <g><rect x="300" y="60"  width="150" height="54" rx="8"/><text x="375" y="93">Mali</text></g>
+        <g><rect x="700" y="60"  width="150" height="54" rx="8"/><text x="775" y="93">Niger</text></g>
+        <g><rect x="40"  y="175" width="150" height="54" rx="8"/><text x="115" y="208">Senegal</text></g>
+        <g><rect x="480" y="175" width="180" height="54" rx="8"/><text x="570" y="208">Burkina Faso</text></g>
+        <g><rect x="40"  y="270" width="190" height="54" rx="8"/><text x="135" y="303">Guinea-Bissau</text></g>
+        <g><rect x="500" y="270" width="110" height="54" rx="8"/><text x="555" y="303">Togo</text></g>
+        <g><rect x="645" y="270" width="110" height="54" rx="8"/><text x="700" y="303">Benin</text></g>
+        <g><rect x="270" y="340" width="190" height="54" rx="8"/><text x="365" y="373">C&#244;te d&#8217;Ivoire</text></g>
+      </g>
+      <text class="map-note" x="34" y="432">North is up and west is left: each state sits north, south, east or west of the others as it does in reality.</text>
+    </svg>
+  </div>
+  <div class="wrap">
+    <p class="small muted" data-i18n="idx.map.cap"></p>
   </div>
 </main>
 
 <footer>
   <div class="footer-inner">
     <span data-i18n="footer.course"></span>
-    <span data-i18n="footer.author"></span>
-    <span data-i18n="footer.disclaimer"></span>
+    <span data-i18n="foot.author"></span>
+    <span data-i18n="foot.updated"></span>
   </div>
 </footer>
 

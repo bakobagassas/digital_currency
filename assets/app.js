@@ -15,7 +15,7 @@
 (function () {
 
 const { t, applyLang, detectLang, num, xof, pct, compact } = window.I18N;
-const { lineChart, tornadoChart, histogram, barCompare, stackedBar, C } = window.CHARTS;
+const { barCompare, C } = window.CHARTS;
 
 const state = {
   model: null,
@@ -325,285 +325,10 @@ function pageSaving() {
   document.addEventListener("langchange", all);
 }
 
-/* ============================================================== page: lab */
-
-const PARAM_LABELS = {
-  en: {
-    holding_cap: "Holding cap",
-    adoption_rate: "Adoption rate",
-    adoption_unbanked: "Adoption, unbanked",
-    median_balance: "Typical balance held",
-    sigma: "Spread of balances",
-    deposit_share: "Share funded from deposits",
-    informal_share: "Share funded from informal savings",
-    mean_balance: "Typical balance held",
-  },
-  fr: {
-    holding_cap: "Plafond de détention",
-    adoption_rate: "Taux d'adoption",
-    adoption_unbanked: "Adoption, non bancarisés",
-    median_balance: "Solde typique détenu",
-    sigma: "Dispersion des soldes",
-    deposit_share: "Part financée par les dépôts",
-    informal_share: "Part financée par l'épargne informelle",
-    mean_balance: "Solde typique détenu",
-  },
-};
-const plabel = (k) => (PARAM_LABELS[window.I18N.lang] || PARAM_LABELS.en)[k] || k;
-
-function pageLab() {
-  const M = state.model;
-  const curve = M.cap_curve;
-  const cal = M.cap_calibration;
-  const sweep = M.adoption_sweep;
-  const ap = M.adoption_prior;
-  const nearest = (arr, key, v) =>
-    arr.reduce((best, x) => (Math.abs(x[key] - v) < Math.abs(best[key] - v) ? x : best), arr[0]);
-
-  function renderCap() {
-    const v = +$("#cap-slider").value;
-    const pt = nearest(curve, "cap_xof", v);
-    $("#cap-value").textContent = xof(v);
-    $("#cap-holding").textContent = xof(Math.round(pt.expected_holding_xof));
-    $("#cap-binding").textContent = pct(pt.share_for_whom_cap_binds, 1);
-    $("#cap-exposure").textContent = pct(pt.deposit_exposure_share, 3);
-
-    $("#cap-chart").innerHTML = lineChart({
-      series: [{ points: curve.map((p) => [p.cap_xof, p.deposit_exposure_share]), color: C.indigo }],
-      markers: [
-        { x: cal.usability_cap_xof, label: window.I18N.lang === "fr" ? "usage p80" : "usability p80", color: C.sage, row: 0 },
-        { x: cal.income_scaled_cap_xof, label: window.I18N.lang === "fr" ? "revenu" : "income-scaled", color: C.ochre, row: 1 },
-        { x: cal.assumed_cap_xof, label: window.I18N.lang === "fr" ? "le travail" : "the paper", color: C.laterite, row: 2 },
-        { x: v, label: "◆", color: C.ink, row: 3 },
-      ],
-      xFmt: (x) => compact(x), yFmtL: (y) => pct(y, 3),
-      xLabel: t("lab.t1.cap") + " (XOF)", yLabelL: t("lab.t1.exposure"),
-      aria: t("lab.t1.chart"),
-    });
-
-    // Everything below the slider reads from the SAME curve point as the
-    // headline figures. Reading the stack and the lending figure off the
-    // fixed baseline left them frozen while their neighbours moved.
-    const b = pt;
-    $("#cap-stack").innerHTML = stackedBar({
-      parts: [
-        { label: t("lab.t1.src.dep"), value: b.from_bank_deposits_bn_xof, color: C.laterite },
-        { label: t("lab.t1.src.inf"), value: b.from_informal_savings_bn_xof, color: C.ochre },
-        { label: t("lab.t1.src.new"), value: b.from_new_money_bn_xof, color: C.sage },
-      ],
-      fmt: (x) => num(x, 0) + (window.I18N.lang === "fr" ? " Md" : " bn"),
-      aria: t("lab.t1.sources.h"),
-    });
-    $("#cap-lending").textContent =
-      num(b.lending_at_risk_bn_xof, 1) + (window.I18N.lang === "fr" ? " Md FCFA" : " bn XOF");
-    $("#cap-resources").textContent = pct(b.resources_exposure_share, 3);
-
-    $("#cal-income").textContent = xof(Math.round(cal.income_scaled_cap_xof));
-    $("#cal-use").textContent = xof(Math.round(cal.usability_cap_xof));
-    $("#cal-paper").textContent = xof(cal.assumed_cap_xof);
-    $("#cal-mult").textContent = num(cal.assumed_vs_income_scaled, 1) + "×";
-  }
-  $("#cap-slider").addEventListener("input", renderCap);
-
-  function renderAdoption() {
-    const v = +$("#ad-slider").value / 10000;
-    const pt = nearest(sweep, "adoption_rate", v);
-    $("#ad-value").textContent = pct(pt.adoption_rate, 2);
-    $("#ad-exposure").textContent = pct(pt.deposit_exposure_share, 3);
-    $("#ad-informal").textContent =
-      num(pt.informal_displacement_bn_xof, 1) + (window.I18N.lang === "fr" ? " Md" : " bn");
-    $("#ad-active").textContent = compact(pt.effective_users);
-
-    $("#ad-chart").innerHTML = lineChart({
-      height: 320,
-      series: [
-        { points: sweep.map((p) => [p.adoption_rate, p.deposit_exposure_share]), color: C.laterite, width: 4 },
-        { points: sweep.map((p) => [p.adoption_rate, p.effective_users]), color: C.sage, axis: "right", dash: "9 7", width: 2 },
-      ],
-      markers: [
-        { x: ap.wallet_rate, label: t("lab.t2.enaira"), color: C.ink, row: 0 },
-        { x: pt.adoption_rate, label: "◆", color: C.indigo, row: 1 },
-      ],
-      xFmt: (x) => pct(x, 1), yFmtL: (y) => pct(y, 3), yFmtR: (y) => compact(y),
-      xLabel: t("lab.t2.rate"), yLabelL: t("lab.t2.exposure"),
-      yLabelR: t("lab.t2.active"), yLabelRColor: C.sage,
-      aria: t("lab.t2.chart"),
-    });
-    $("#ad-legend").innerHTML = [
-      { c: C.laterite, l: t("lab.t2.exposure") },
-      { c: C.sage, l: t("lab.t2.active") },
-    ].map((x) => `<span class="legend-item"><span class="legend-swatch" style="background:${x.c}"></span>${esc(x.l)}</span>`).join("");
-
-    $("#tornado-chart").innerHTML = tornadoChart({
-      bars: M.tornado.bars.filter((b) => b.swing > 0).map((b) => ({ ...b, label: plabel(b.parameter) })),
-      baseline: M.tornado.baseline,
-      baselineLabel: window.I18N.lang === "fr" ? "cas central" : "central case",
-      fmt: (x) => pct(x, 3),
-      xLabel: t("lab.t2.exposure"),
-      aria: t("lab.t2.tornado"),
-    });
-
-    const mc = M.monte_carlo;
-    $("#mc-chart").innerHTML = histogram({
-      bins: mc.histogram,
-      markers: [
-        { x: mc.exposure_percentiles.p50, label: t("lab.t2.mc.median"), color: C.indigo },
-        { x: mc.exposure_percentiles.p95, label: t("lab.t2.mc.p95"), color: C.laterite },
-      ],
-      xFmt: (x) => pct(x, 2), xLabel: t("lab.t2.exposure"), aria: t("lab.t2.mc.chart"),
-    });
-    $("#mc-median").textContent = pct(mc.exposure_percentiles.p50, 3);
-    $("#mc-p95").textContent = pct(mc.exposure_percentiles.p95, 3);
-    $("#ad-wallets").textContent = compact(ap.implied_wallets);
-    $("#ad-users").textContent = compact(ap.implied_active_users);
-  }
-  $("#ad-slider").addEventListener("input", renderAdoption);
-
-  function renderBreakEven() {
-    const sel = M.break_even_sweep[Math.min(+$("#be-slider").value, M.break_even_sweep.length - 1)];
-    $("#be-cost").textContent = xof(sel.pilot_cost_mn_xof) + (window.I18N.lang === "fr" ? " mn" : " mn");
-    $("#be-ceiling").textContent = xof(Math.round(sel.scenarios[0].benefit_ceiling_xof));
-    $("#be-table tbody").innerHTML = sel.scenarios.map((s) => `<tr>
-      <td>${esc(t("lab.t3.sc." + s.key))}</td>
-      <td class="num">${compact(s.adopters)}</td>
-      <td class="num">${num(Math.round(s.required_annual_benefit_xof))}</td>
-      <td><span class="chip ${s.clears ? "observed" : "assumed"}">${
-        s.clears ? esc(t("lab.t3.clears")) : esc(t("lab.t3.fails")) + " " + num(s.ratio, 0) + "×"}</span></td>
-    </tr>`).join("");
-  }
-  $("#be-slider").addEventListener("input", renderBreakEven);
-
-  function renderCompare() {
-    const ce = M.cost_effectiveness;
-    const ratio = ce.instrument_a.relief_per_xof / ce.instrument_b.relief_per_xof;
-    $("#ce-a").textContent = num(ce.instrument_a.relief_per_xof, 3);
-    $("#ce-b").textContent = num(ce.instrument_b.relief_per_xof, 5);
-    $("#ce-ratio").textContent = num(ratio, 0) + "×";
-    $("#ce-chart").innerHTML = barCompare({
-      log: true,
-      items: [
-        { label: t("lab.t4.ce.a"),
-          sub: compact(ce.instrument_a.households_reached) + (window.I18N.lang === "fr" ? " ménages" : " households"),
-          value: ce.instrument_a.relief_per_xof, color: C.sage },
-        { label: t("lab.t4.ce.b"),
-          sub: compact(ce.instrument_b.adopters) + (window.I18N.lang === "fr" ? " adoptants" : " adopters"),
-          value: ce.instrument_b.relief_per_xof, color: C.laterite },
-      ],
-      fmt: (v) => num(v, v < 0.01 ? 5 : 2),
-      xLabel: window.I18N.lang === "fr" ? "échelle logarithmique" : "logarithmic scale",
-      aria: t("lab.t4.ce.chart"),
-    });
-  }
-
-  function all() { renderCap(); renderAdoption(); renderBreakEven(); renderCompare(); }
-  all();
-  document.addEventListener("langchange", all);
-  document.addEventListener("tabshow", all);
-}
-
-/* =========================================================== page: method */
-
-function pageMethod() {
-  const M = state.model;
-
-  // The derived quantities are computed in analysis.py and kept separately
-  // from the inputs, but a reader auditing the numbers needs to see the whole
-  // chain in one table: observed, then what was derived from it, then what
-  // was assumed on top.
-  const derivedRows = Object.entries(M.derived_notes).map(([key, n]) => ({
-    key,
-    label: n.label,
-    value: M.derived[key],
-    unit: key.endsWith("_bn_xof") ? "bn XOF" : key.endsWith("_xof") ? "XOF" : "",
-    status: "DERIVED",
-    source: "Computed in analysis.py: " + (M.derived[key.replace(/_xof$|_bn_xof$/, "") + "_formula"]
-      || M.derived[key + "_formula"] || "see the Code tab"),
-    source_url: "",
-    as_of: "derived",
-    meaning: n.meaning,
-    how_used: n.how_used,
-    where_used: n.where_used,
-    caveat: "",
-  }));
-
-  const order = { OBSERVED: 0, DERIVED: 1, ASSUMED: 2 };
-  const rows = M.inputs.concat(derivedRows).sort(
-    (a, b) => order[a.status] - order[b.status] || a.label.localeCompare(b.label));
-
-  /* Show a number the way it was given: integers plain, decimals to their
-     own precision. Rounding 655.957 to 656 or padding 6 to 6.000 both
-     misrepresent the source. */
-  const fmtVal = (r) => {
-    const v = r.value;
-    if (!isFinite(v)) return esc(String(v));
-    if (Number.isInteger(v)) return num(v, 0);
-    // Large money figures do not need sub-unit precision; small shares and
-    // the fixed parity do, and must not be rounded away.
-    if (Math.abs(v) >= 1000) return num(v, Math.abs(v) >= 100000 ? 0 : 3);
-    const decimals = Math.min(3, (String(v).split(".")[1] || "").length);
-    return num(v, decimals);
-  };
-
-  function renderTable() {
-    $("#inputs-table tbody").innerHTML = rows.map((r, i) => `
-      <tr class="input-row" data-i="${i}" tabindex="0">
-        <td><strong>${esc(r.label)}</strong><br><span class="small muted">${esc(r.key)}</span></td>
-        <td class="num">${fmtVal(r)}<br><span class="small muted">${esc(r.unit)}</span></td>
-        <td><span class="chip ${r.status.toLowerCase()}">${esc(r.status.toLowerCase())}</span></td>
-        <td class="small">${esc(r.as_of)}</td>
-      </tr>`).join("");
-
-    $$(".input-row").forEach((tr) => {
-      const show = () => select(+tr.dataset.i);
-      tr.addEventListener("mouseenter", show);
-      tr.addEventListener("focus", show);
-      tr.addEventListener("click", show);
-    });
-    observe();
-  }
-
-  let current = -1;
-  function select(i) {
-    if (i === current || !rows[i]) return;
-    current = i;
-    const r = rows[i];
-    $$(".input-row").forEach((tr) => tr.classList.toggle("is-current", +tr.dataset.i === i));
-    $("#ep-key").textContent = r.key;
-    $("#ep-label").textContent = r.label;
-    $("#ep-value").textContent = fmtVal(r) + " " + r.unit;
-    $("#ep-status").className = "chip " + r.status.toLowerCase();
-    $("#ep-status").textContent = r.status.toLowerCase();
-    $("#ep-meaning").textContent = r.meaning;
-    $("#ep-how").textContent = r.how_used;
-    $("#ep-where").textContent = r.where_used;
-    const src = $("#ep-source");
-    src.innerHTML = r.source_url
-      ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source)}</a>`
-      : esc(r.source);
-    const cav = $("#ep-caveat");
-    cav.textContent = r.caveat || "";
-    cav.hidden = !r.caveat;
-  }
-
-  /* As the reader scrolls, the panel follows whichever row is nearest the
-     top third of the viewport, so the explanation always matches what they
-     are looking at. Hover and keyboard focus override it. */
-  let io = null;
-  function observe() {
-    if (io) io.disconnect();
-    io = new IntersectionObserver((entries) => {
-      const visible = entries.filter((e) => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible.length) select(+visible[0].target.dataset.i);
-    }, { rootMargin: "-20% 0px -60% 0px", threshold: 0 });
-    $$(".input-row").forEach((tr) => io.observe(tr));
-  }
-
-  renderTable();
-  select(0);
-  document.addEventListener("langchange", () => { current = -1; renderTable(); select(0); });
-  document.addEventListener("tabshow", () => { current = -1; observe(); select(0); });
-}
+/* The policy-lab and method renderers that stood here drove the superseded
+   deposit-displacement model. The model was removed in December 2026 and the
+   method page is now static HTML, so both renderers and data/model.json are
+   gone. Nothing on the site reads that model any more. */
 
 /* ============================================================= page: home */
 
@@ -621,7 +346,7 @@ function pageHome() {
 
 /* ------------------------------------------------------------------- boot */
 
-const PAGES = { home: pageHome, costs: pageCosts, saving: pageSaving, lab: pageLab, method: pageMethod };
+const PAGES = { home: pageHome, costs: pageCosts, saving: pageSaving };
 
 async function boot() {
   applyLang(detectLang());
@@ -641,7 +366,7 @@ async function boot() {
   });
 
   const page = document.body.dataset.page;
-  const needsModel = page === "lab" || page === "method";
+  const needsModel = false;  // the superseded model lab is gone; nothing reads model.json
   try {
     const [tariffs, model] = await Promise.all([
       fetch("data/tariffs.json").then((r) => r.json()),

@@ -580,3 +580,62 @@ footer { border-top: 1px solid var(--line); background: var(--bg-soft); }
 .map-c rect { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1; }
 .map-c text { font-family: var(--sans); font-size: 14px; font-weight: 600;
               fill: var(--ink); text-anchor: middle; }
+
+/* --------------------------------------------------------------- figures
+
+   A chart is a PNG rendered by analysis/make_figs.py in the site's own
+   palette (#2f7fb5 series, #c43d2f highlight, white surface), so it needs no
+   frame of its own. The caption carries the full reading: what it measures,
+   units, reporting year, calculation, source and limitations. The image's alt
+   text states the shape and the range, so nothing depends on seeing colour.
+   ------------------------------------------------------------------------ */
+
+.chartfig {
+  margin: 0 0 46px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: 28px;
+  align-items: start;
+}
+.chartfig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.chartfig figcaption { min-width: 0; }
+.chartfig figcaption h3 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.chartmeta { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.chartmeta dt {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 12px 0 2px;
+  font-weight: 600;
+}
+.chartmeta dt:first-child { margin-top: 0; }
+.chartmeta dd { margin: 0; color: var(--ink-2); }
+
+.srclist { font-size: 14px; line-height: 1.6; padding-left: 20px; }
+.srclist li { margin-bottom: 8px; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .chartfig { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* The four entry cards read as a 2x2 block rather than 3+1. */
+.doors { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+
+/* Schematic layout of the union. Not a geographic map: no boundary dataset
+   could be obtained offline, and inventing borders would have put unsourced
+   geometry on the page. Relative compass positions are correct; shapes,
+   borders, areas and distances are not. */
+.mapsvg { width: 100%; height: auto; display: block; overflow: visible; }
