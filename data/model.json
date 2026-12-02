@@ -1,0 +1,2003 @@
+{
+  "meta": {
+    "title": "Designing a retail e-CFA for West Africa",
+    "course": "ECO 332 Money and Banking, Fall 2026",
+    "generated_by": "analysis/analysis.py",
+    "seed": 332,
+    "status_legend": {
+      "OBSERVED": "published figure with a named source and a date",
+      "DERIVED": "arithmetic on observed inputs; formula shown",
+      "ASSUMED": "chosen for scenario illustration, not estimated"
+    }
+  },
+  "inputs": [
+    {
+      "key": "emoney_accounts_open",
+      "label": "E-money accounts opened",
+      "value": 172900000,
+      "unit": "accounts",
+      "status": "OBSERVED",
+      "source": "Commission Bancaire de l'UMOA, Rapport annuel 2025 (published 27 August 2026)",
+      "source_url": "https://www.bceao.int/fr/publications/rapport-annuel-de-la-commission-bancaire-de-lumoa-2025",
+      "as_of": "2025-12-31",
+      "meaning": "Every electronic-money account open across the eight WAEMU states at the end of 2025, up from 154.6 million a year earlier.",
+      "how_used": "Not used in a calculation. It is reported next to the active count because the gap between them is the point: most opened accounts are dormant, which is the same pattern the eNaira showed.",
+      "where_used": "Context only. No result depends on it.",
+      "caveat": ""
+    },
+    {
+      "key": "emoney_accounts_active",
+      "label": "Active e-money accounts",
+      "value": 60600000,
+      "unit": "accounts",
+      "status": "OBSERVED",
+      "source": "Commission Bancaire de l'UMOA, Rapport annuel 2025",
+      "source_url": "https://www.bceao.int/fr/publications/rapport-annuel-de-la-commission-bancaire-de-lumoa-2025",
+      "as_of": "2025-12-31",
+      "meaning": "Accounts with at least one transaction in the preceding 90 days: 35.1% of the 172.9 million opened. These are ACCOUNTS, not people.",
+      "how_used": "The denominator for adoption. The eNaira's take-up was reported as a share of Nigeria's active accounts, so applying that share to this number gives the WAEMU equivalent.",
+      "where_used": "Adoption prior; the adoption slider; Monte Carlo; break-even; cost-effectiveness.",
+      "caveat": "Accounts, not unique individuals. Multi-homing is common in the region, so the number of people behind 60.6 million active accounts is smaller, possibly much smaller. Every adopter count in the model is therefore an upper bound on people. That runs against the paper's own argument, so the bias is conservative: the true number of people a pilot would reach is lower than the figures shown here."
+    },
+    {
+      "key": "emoney_float",
+      "label": "E-money outstanding",
+      "value": 1923.2,
+      "unit": "bn XOF",
+      "status": "OBSERVED",
+      "source": "Commission Bancaire de l'UMOA, Rapport annuel 2025",
+      "source_url": "https://www.bceao.int/fr/publications/rapport-annuel-de-la-commission-bancaire-de-lumoa-2025",
+      "as_of": "2025-12-31",
+      "meaning": "Total electronic money in issue across the union, up 35.2% in a year.",
+      "how_used": "Divided by the active account count to get the average balance people actually keep in a digital wallet. That average anchors the distribution of desired e-CFA balances.",
+      "where_used": "Mean wallet balance, and through it every holding and exposure figure in the model.",
+      "caveat": ""
+    },
+    {
+      "key": "banking_resources",
+      "label": "Banking resources",
+      "value": 67459.9,
+      "unit": "bn XOF",
+      "status": "OBSERVED",
+      "source": "Commission Bancaire de l'UMOA, Rapport annuel 2025",
+      "source_url": "https://www.bceao.int/fr/publications/rapport-annuel-de-la-commission-bancaire-de-lumoa-2025",
+      "as_of": "2025-12-31",
+      "meaning": "Total resources of WAEMU credit institutions, up 16.5% on the year.",
+      "how_used": "The verified denominator for bank-funding exposure. Deposits are a subset of resources, so a ratio against resources is slightly smaller than against deposits alone, and rests on a figure confirmed in the published report.",
+      "where_used": "Exposure as a share of banking resources, reported alongside the deposit-based ratio.",
+      "caveat": ""
+    },
+    {
+      "key": "deposit_share_of_resources",
+      "label": "Deposits as a share of resources",
+      "value": 0.833,
+      "unit": "share",
+      "status": "OBSERVED",
+      "source": "Commission Bancaire de l'UMOA, Rapport annuel 2025, as read for the paper",
+      "source_url": "https://www.bceao.int/fr/publications/rapport-annuel-de-la-commission-bancaire-de-lumoa-2025",
+      "as_of": "2025-12-31",
+      "meaning": "Share of bank resources made up of customer deposits.",
+      "how_used": "Multiplied by banking resources to give a deposit stock, which is the denominator the CBDC literature uses for disintermediation ratios.",
+      "where_used": "Deposit exposure, everywhere it appears.",
+      "caveat": "Rounded to three figures in the source, so the derived deposit stock carries approximate precision. Both this ratio and the exposure against total resources are reported, so the reader can see that the conclusion does not turn on it."
+    },
+    {
+      "key": "broad_usage_2025",
+      "label": "Broad financial-service usage, 2025",
+      "value": 0.761,
+      "unit": "share of adults",
+      "status": "OBSERVED",
+      "source": "BCEAO, Rapport annuel sur la situation de l'inclusion financiere dans l'UEMOA, 2025",
+      "source_url": "https://www.bceao.int/fr/publications/rapport-annuel-sur-la-situation-de-linclusion-financiere-dans-luemoa-au-titre-de-0",
+      "as_of": "2025",
+      "meaning": "The BCEAO's broadest measure of financial-service usage, up from 73.6% in 2024.",
+      "how_used": "Not used in a calculation. It establishes that the status quo is not an absence of financial services, which is what makes PI-SPI the right comparator rather than 'no digital payments'.",
+      "where_used": "Context only. No result depends on it.",
+      "caveat": "Constructed differently from World Bank survey-based account ownership and not comparable with it."
+    },
+    {
+      "key": "pispi_free_threshold",
+      "label": "PI-SPI free daily threshold",
+      "value": 8000,
+      "unit": "XOF per day",
+      "status": "OBSERVED",
+      "source": "BCEAO communique of 2 October 2026, in force 2 November 2026",
+      "source_url": "https://www.ecofinagency.com/news/0510-59448-from-free-transfers-to-cfaf-8-000-bceao-reworks-its-instant-payment-promise",
+      "as_of": "2026-11-02",
+      "meaning": "Domestic person-to-person transfers are free while a user's total sent stays at or below 8,000 XOF, counted cumulatively per day and per participant, with no limit on the number of transfers.",
+      "how_used": "The whole fee engine. Both the public calculator and the model price a day's sending against this threshold.",
+      "where_used": "Every figure on the Costs and Saving pages; the benefit ceiling in the break-even; the cost-effectiveness comparison.",
+      "caveat": ""
+    },
+    {
+      "key": "pispi_fee_ceiling",
+      "label": "PI-SPI fee ceiling above the threshold",
+      "value": 0.008,
+      "unit": "share of amount",
+      "status": "OBSERVED",
+      "source": "BCEAO communique of 2 October 2026",
+      "source_url": "https://www.ecofinagency.com/news/0510-59448-from-free-transfers-to-cfaf-8-000-bceao-reworks-its-instant-payment-promise",
+      "as_of": "2026-11-02",
+      "meaning": "The most a participant may charge on the part of a day's sending above the threshold: 0.8% before tax.",
+      "how_used": "Applied to above-threshold sending. Because it is a ceiling rather than a posted price, every fee the site shows is a worst lawful case.",
+      "where_used": "Same as the threshold: all fee figures, the benefit ceiling, the cost-effectiveness ratio.",
+      "caveat": "A maximum, not a rate any particular provider charges. A provider may charge less, including nothing."
+    },
+    {
+      "key": "pispi_participants",
+      "label": "Authorised PI-SPI participants",
+      "value": 175,
+      "unit": "institutions",
+      "status": "OBSERVED",
+      "source": "BCEAO list of authorised participants, reported by Financial Afrik",
+      "source_url": "https://www.financialafrik.com/en/2026/10/01/bceao-list-of-175-participants-authorized-to-open-pi-spi-services-to-the-public-as-of-september-30-2026/",
+      "as_of": "2026-09-30",
+      "meaning": "Institutions authorised to offer PI-SPI to the public, up from 104 two months earlier and 80 in June 2026.",
+      "how_used": "Not used in a calculation. It establishes that the status-quo rail is real and growing, which is what the pilot would have to beat.",
+      "where_used": "Context only. No result depends on it.",
+      "caveat": ""
+    },
+    {
+      "key": "pispi_users",
+      "label": "People with PI-SPI access",
+      "value": 38000000,
+      "unit": "people",
+      "status": "OBSERVED",
+      "source": "BCEAO, reported by Ecofin Agency",
+      "source_url": "https://www.ecofinagency.com/news/0510-59448-from-free-transfers-to-cfaf-8-000-bceao-reworks-its-instant-payment-promise",
+      "as_of": "2026-10",
+      "meaning": "People able to reach instant-payment services through an authorised participant.",
+      "how_used": "Scales household-level fee relief to the union when comparing a threshold change against a pilot.",
+      "where_used": "The cost-effectiveness comparison on the Compare tab.",
+      "caveat": "Access through a connected provider, not verified active use. Treated as an upper bound on who a price change could reach."
+    },
+    {
+      "key": "pispi_share_free",
+      "label": "Transactions expected to stay free",
+      "value": 0.75,
+      "unit": "share",
+      "status": "OBSERVED",
+      "source": "BCEAO estimate, reported by Ecofin Agency",
+      "source_url": "https://www.ecofinagency.com/news/0510-59448-from-free-transfers-to-cfaf-8-000-bceao-reworks-its-instant-payment-promise",
+      "as_of": "2026-10",
+      "meaning": "The BCEAO's own estimate of the share of electronic-money transactions that remain free under the 8,000 XOF threshold.",
+      "how_used": "Its complement, 25%, is the share of users a fee change would reach. The model also treats the 75% as a floor rather than a forecast, because households can reschedule around a daily threshold.",
+      "where_used": "Cost-effectiveness; the threshold-response result.",
+      "caveat": ""
+    },
+    {
+      "key": "enaira_wallets",
+      "label": "eNaira retail wallets",
+      "value": 860000,
+      "unit": "wallets",
+      "status": "OBSERVED",
+      "source": "Ree (2023), Nigeria's eNaira, One Year After, IMF WP/23/104",
+      "source_url": "https://www.imf.org/en/Publications/WP/Issues/2023/05/16/Nigerias-eNaira-One-Year-After-533487",
+      "as_of": "2021-11",
+      "meaning": "Retail eNaira wallets at end-November 2021, after the first year of Africa's only retail CBDC.",
+      "how_used": "Reported alongside the adoption share. The deceleration Ree documents, 500,000 wallets in 25 days and then 100,000 in 143, is the reason adoption is treated as the binding uncertainty.",
+      "where_used": "Context for the adoption prior.",
+      "caveat": ""
+    },
+    {
+      "key": "enaira_adoption_rate",
+      "label": "eNaira wallets as a share of active accounts",
+      "value": 0.008,
+      "unit": "share",
+      "status": "OBSERVED",
+      "source": "Ree (2023), IMF WP/23/104",
+      "source_url": "https://www.imf.org/en/Publications/WP/Issues/2023/05/16/Nigerias-eNaira-One-Year-After-533487",
+      "as_of": "2021-11",
+      "meaning": "Retail eNaira wallets as a share of Nigeria's active bank accounts: 0.8%.",
+      "how_used": "Applied to WAEMU active e-money accounts to give an evidence-based adoption rate, in place of an assumed one.",
+      "where_used": "Adoption prior; the low end of the adoption slider and of the Monte Carlo; both break-even scenarios.",
+      "caveat": "Nigeria is not the WAEMU. It is the closest analogue with a published record, and the alternative is assuming a number."
+    },
+    {
+      "key": "enaira_dormancy",
+      "label": "eNaira wallets never used",
+      "value": 0.985,
+      "unit": "share of wallets",
+      "status": "OBSERVED",
+      "source": "Ree (2023), IMF WP/23/104, as reported by the IMF",
+      "source_url": "https://www.imf.org/en/Publications/WP/Issues/2023/05/16/Nigerias-eNaira-One-Year-After-533487",
+      "as_of": "2023",
+      "meaning": "Share of eNaira wallets that had never been used even once.",
+      "how_used": "Converts wallets opened into users who actually transact. A wallet that is never used moves no deposits and includes nobody.",
+      "where_used": "Effective-use rate; the inclusion curve on the adoption chart; the second break-even scenario.",
+      "caveat": ""
+    },
+    {
+      "key": "digital_euro_limit",
+      "label": "Digital euro holding limit under discussion",
+      "value": 3000,
+      "unit": "EUR",
+      "status": "OBSERVED",
+      "source": "ECB, as discussed by Bruegel (2023) and the Eurosystem holding-limit workshop (2024)",
+      "source_url": "https://www.bruegel.org/first-glance/holdings-limit-will-prove-central-digital-euros-future",
+      "as_of": "2024",
+      "meaning": "The individual holding limit under consideration for a digital euro, intended to make it a cash alternative rather than a store of value.",
+      "how_used": "Expressed as a share of income per head, then applied to WAEMU income per head to give an income-equivalent cap.",
+      "where_used": "The income-scaled benchmark on the Holding cap tab.",
+      "caveat": "A figure under discussion, not an adopted limit."
+    },
+    {
+      "key": "eu27_gdp_per_capita",
+      "label": "EU27 GDP per capita",
+      "value": 41570,
+      "unit": "EUR per year",
+      "status": "OBSERVED",
+      "source": "Eurostat, dataset nama_10_pc, released 30 July 2026",
+      "source_url": "https://ec.europa.eu/eurostat/databrowser/product/view/nama_10_pc",
+      "as_of": "2025",
+      "meaning": "Current-price GDP per capita for the EU27 in 2025, up from 39,990 euro in 2024.",
+      "how_used": "The denominator that turns the digital euro limit into a share of income, which is then applied to WAEMU income.",
+      "where_used": "The income-scaled cap benchmark.",
+      "caveat": "EU27, not the euro area, whose figure is higher. Using the euro-area number would make the WAEMU-equivalent cap smaller still, so this is the conservative choice for the argument being made."
+    },
+    {
+      "key": "waemu_nominal_gdp",
+      "label": "WAEMU nominal GDP",
+      "value": 148380,
+      "unit": "bn XOF",
+      "status": "OBSERVED",
+      "source": "BCEAO, Principaux indicateurs",
+      "source_url": "https://www.bceao.int/fr/content/principaux-indicateurs-et-taux-directeurs",
+      "as_of": "2025",
+      "meaning": "Nominal GDP of the eight WAEMU states, up from 135,356 bn XOF in 2024.",
+      "how_used": "Divided by population to give income per head in XOF, with no exchange-rate conversion needed.",
+      "where_used": "The income-scaled cap benchmark; the usability benchmark.",
+      "caveat": "Cross-checks against the BCEAO 2025 annual report, where revenue of 26,629.9 bn is given as 17.9% of GDP, implying about 148,800 bn."
+    },
+    {
+      "key": "waemu_population",
+      "label": "WAEMU population",
+      "value": 147800000,
+      "unit": "people",
+      "status": "OBSERVED",
+      "source": "IMF, 2026 WAEMU common policies press release PR26/166",
+      "source_url": "https://www.imf.org/en/news/articles/2026/05/21/pr26166-imf-concludes-2026-discussions-on-common-policies-of-waemu",
+      "as_of": "2024",
+      "meaning": "Total population of the eight member states.",
+      "how_used": "The denominator for income per head.",
+      "where_used": "The income-scaled cap benchmark; the usability benchmark.",
+      "caveat": "A 2024 figure set against 2025 GDP, so income per head is very slightly overstated. The effect on a benchmark of this kind is immaterial."
+    },
+    {
+      "key": "eur_xof",
+      "label": "EUR/XOF parity",
+      "value": 655.957,
+      "unit": "XOF per EUR",
+      "status": "OBSERVED",
+      "source": "Fixed parity, Banque de France",
+      "source_url": "https://www.banque-france.fr/en/node/20188",
+      "as_of": "2026",
+      "meaning": "The CFA franc's fixed parity with the euro.",
+      "how_used": "Converts the euro-denominated benchmark into XOF. Because the parity is fixed rather than a market rate, no exchange-rate assumption enters the model.",
+      "where_used": "The income-scaled cap benchmark.",
+      "caveat": ""
+    },
+    {
+      "key": "sigma_balances",
+      "label": "Dispersion of wallet balances",
+      "value": 1.1,
+      "unit": "log points",
+      "status": "ASSUMED",
+      "source": "Assumption. No published distribution of WAEMU wallet balances exists.",
+      "source_url": "",
+      "as_of": "n/a",
+      "meaning": "How unequal digital balances are around their mean. A lognormal sigma of 1.1 gives a strongly right-skewed distribution: most people hold little, a few hold a lot.",
+      "how_used": "Turns the observed MEAN balance into a full distribution, which is what a holding cap acts on. Only balances above the cap are affected by it, so the shape matters and a mean alone will not do.",
+      "where_used": "Expected holdings; the share for whom the cap binds; every exposure figure.",
+      "caveat": "The one assumption sitting on top of the observed mean balance. It is swept from 0.7 to 1.6 in the Monte Carlo and appears in the tornado, so its influence is visible rather than hidden."
+    },
+    {
+      "key": "holding_cap",
+      "label": "Holding cap",
+      "value": 300000,
+      "unit": "XOF",
+      "status": "ASSUMED",
+      "source": "The paper's illustrative figure, tested against two benchmarks.",
+      "source_url": "",
+      "as_of": "n/a",
+      "meaning": "The maximum balance an individual could hold in an e-CFA.",
+      "how_used": "The policy lever under discussion. Expected holdings are the lesser of desired balance and this cap.",
+      "where_used": "Everything on the Holding cap tab; the baseline case elsewhere.",
+      "caveat": "Chosen for illustration, not derived. The Holding cap tab tests it against an income-scaled and a usability-based benchmark, and it sits well above both."
+    },
+    {
+      "key": "adoption_unbanked",
+      "label": "Adoption among the unbanked",
+      "value": 0.03,
+      "unit": "share",
+      "status": "ASSUMED",
+      "source": "Assumption, set near the eNaira-implied rate.",
+      "source_url": "",
+      "as_of": "n/a",
+      "meaning": "Share of adults outside the formal system who would take up an e-CFA.",
+      "how_used": "Determines how much of the balance comes from informal savings rather than bank deposits.",
+      "where_used": "Informal displacement; the three-source split.",
+      "caveat": ""
+    },
+    {
+      "key": "deposit_funded_share",
+      "label": "Share funded from bank deposits",
+      "value": 0.8,
+      "unit": "share",
+      "status": "ASSUMED",
+      "source": "Assumption.",
+      "source_url": "",
+      "as_of": "n/a",
+      "meaning": "Of the money an already-banked adopter puts into an e-CFA wallet, the share that comes out of a bank deposit rather than out of cash.",
+      "how_used": "Converts e-CFA balances into a deposit drain.",
+      "where_used": "Deposit exposure; lending at risk.",
+      "caveat": ""
+    },
+    {
+      "key": "informal_funded_share",
+      "label": "Share funded from informal savings",
+      "value": 0.6,
+      "unit": "share",
+      "status": "ASSUMED",
+      "source": "Assumption. New in this revision.",
+      "source_url": "",
+      "as_of": "n/a",
+      "meaning": "Of the money an unbanked adopter puts into a wallet, the share that comes out of a tontine, a cash hoard or shopkeeper credit rather than being newly digitised cash.",
+      "how_used": "Converts unbanked adoption into displacement of informal intermediation, a channel the published CBDC literature does not model.",
+      "where_used": "Informal displacement; the three-source split; the distributional argument.",
+      "caveat": ""
+    },
+    {
+      "key": "central_bank_offset",
+      "label": "Central-bank offset",
+      "value": 0.8,
+      "unit": "share",
+      "status": "ASSUMED",
+      "source": "Assumption informed by Bouis et al. (2024) and ECB Occasional Paper 346.",
+      "source_url": "https://www.imf.org/en/Publications/WP/Issues/2024/10/18/Central-Bank-Digital-Currencies-and-Financial-Stability-Balance-Sheet-Analysis-and-Policy-556496",
+      "as_of": "n/a",
+      "meaning": "The share of a reserve drain absorbed by banks' own excess reserves or offset by central-bank operations, so that it never reaches lending.",
+      "how_used": "Converts a deposit drain into a reduction in lending. Without it, the model would assume every franc moved is a franc not lent, which the balance-sheet literature shows is wrong.",
+      "where_used": "Lending at risk.",
+      "caveat": "The ECB's own simulation found roughly 82% of maximum outflows replaced from banks' excess reserves at a 3,000 EUR limit."
+    },
+    {
+      "key": "pilot_cost_5yr",
+      "label": "Five-year pilot cost",
+      "value": 15000,
+      "unit": "mn XOF",
+      "status": "ASSUMED",
+      "source": "Assumption, swept across a range because no published figure exists.",
+      "source_url": "",
+      "as_of": "n/a",
+      "meaning": "Total cost of building, supervising and evaluating a capped e-CFA pilot over five years.",
+      "how_used": "The numerator of the break-even: divided by adopters and years, it gives the benefit each adopter would have to receive.",
+      "where_used": "The break-even tab.",
+      "caveat": "No WAEMU pilot cost has been published. The site sweeps 5,000 to 50,000 million XOF so the conclusion can be read against any assumption rather than one."
+    },
+    {
+      "key": "monthly_sent",
+      "label": "Monthly sending per household",
+      "value": 45000,
+      "unit": "XOF per month",
+      "status": "ASSUMED",
+      "source": "Assumption, adjustable on the Costs page.",
+      "source_url": "",
+      "as_of": "n/a",
+      "meaning": "What a representative household sends through digital channels in a month.",
+      "how_used": "Priced against the PI-SPI schedule to give the fee a household pays, which is the ceiling on what a free e-CFA could save it.",
+      "where_used": "The benefit ceiling in the break-even; the cost-effectiveness comparison.",
+      "caveat": "Anyone can replace this with their own figures on the Costs page; the break-even ceiling is stated so the substitution is easy to make."
+    },
+    {
+      "key": "transfers_per_month",
+      "label": "Transfers per month",
+      "value": 6,
+      "unit": "count",
+      "status": "ASSUMED",
+      "source": "Assumption, adjustable on the Costs page.",
+      "source_url": "",
+      "as_of": "n/a",
+      "meaning": "How many separate sends a household makes in a month.",
+      "how_used": "Determines how the daily threshold bites: the same monthly total costs very different amounts depending on how it is scheduled.",
+      "where_used": "The benefit ceiling; the scheduling comparison.",
+      "caveat": ""
+    }
+  ],
+  "derived": {
+    "deposit_stock_bn_xof": 56194.096699999995,
+    "deposit_stock_formula": "67,459.9 bn XOF x 0.833",
+    "mean_wallet_balance_xof": 31735.973597359734,
+    "mean_wallet_balance_formula": "1,923.2 bn XOF / 60.6 mn active accounts",
+    "median_wallet_balance_xof": 17330.20358603117,
+    "median_wallet_balance_formula": "mean / exp(sigma^2 / 2), sigma = 1.10",
+    "gdp_per_capita_xof": 1003924.2219215155,
+    "gdp_per_capita_formula": "148,380 bn XOF / 147.8 mn people",
+    "monthly_income_xof": 83660.35182679296,
+    "dormancy_implied_active_share": 0.015000000000000013
+  },
+  "derived_notes": {
+    "deposit_stock_bn_xof": {
+      "label": "Deposit stock",
+      "meaning": "Customer deposits held by WAEMU banks, obtained by applying the deposit share to total banking resources.",
+      "how_used": "The denominator for deposit exposure, the ratio the CBDC literature reports.",
+      "where_used": "Deposit exposure wherever it appears."
+    },
+    "mean_wallet_balance_xof": {
+      "label": "Mean active wallet balance",
+      "meaning": "What the average active e-money account actually holds. This is the observed anchor that replaced a guess.",
+      "how_used": "Sets the scale of the distribution of desired e-CFA balances.",
+      "where_used": "Expected holdings; every exposure figure; the tornado's largest bar."
+    },
+    "median_wallet_balance_xof": {
+      "label": "Median desired balance",
+      "meaning": "The median of the assumed lognormal distribution, implied by the observed mean and the assumed dispersion.",
+      "how_used": "The parameter the capped-holding formula takes.",
+      "where_used": "Expected holdings; the share for whom the cap binds."
+    },
+    "gdp_per_capita_xof": {
+      "label": "WAEMU income per head",
+      "meaning": "Nominal GDP per person, in XOF, with no exchange-rate conversion involved.",
+      "how_used": "Scales the digital euro benchmark to WAEMU incomes.",
+      "where_used": "The income-scaled cap benchmark; the usability benchmark."
+    }
+  },
+  "baseline": {
+    "cap_xof": 300000,
+    "expected_holding_xof": 31013.997891675263,
+    "share_for_whom_cap_binds": 0.004769329423761182,
+    "adopters_banked": 484800.0,
+    "adopters_unbanked": 1818000.0,
+    "effective_users": 34542.00000000003,
+    "total_balances_bn_xof": 71.4190343449498,
+    "from_bank_deposits_bn_xof": 12.028468942307335,
+    "from_informal_savings_bn_xof": 33.830068900239375,
+    "from_new_money_bn_xof": 25.560496502403087,
+    "deposit_exposure_share": 0.00021405218072145533,
+    "resources_exposure_share": 0.0001783054665409723,
+    "emoney_float_share": 0.03713552118601799,
+    "lending_at_risk_bn_xof": 2.405693788461466
+  },
+  "cap_curve": [
+    {
+      "cap_xof": 25000.0,
+      "expected_holding_xof": 16269.990111568804,
+      "share_for_whom_cap_binds": 0.36952426222552825,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 37.46653322892064,
+      "from_bank_deposits_bn_xof": 6.310152964870846,
+      "from_informal_savings_bn_xof": 17.74730521369925,
+      "from_new_money_bn_xof": 13.409075050350545,
+      "deposit_exposure_share": 0.00011229209713181218,
+      "resources_exposure_share": 9.353931691079955e-05,
+      "emoney_float_share": 0.019481350472608485,
+      "lending_at_risk_bn_xof": 1.2620305929741689
+    },
+    {
+      "cap_xof": 50000.0,
+      "expected_holding_xof": 22527.5525534394,
+      "share_for_whom_cap_binds": 0.1677116883102976,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 51.87644802006026,
+      "from_bank_deposits_bn_xof": 8.737085982325937,
+      "from_informal_savings_bn_xof": 24.5730543252917,
+      "from_new_money_bn_xof": 18.566307712442622,
+      "deposit_exposure_share": 0.00015548049520165949,
+      "resources_exposure_share": 0.00012951525250298233,
+      "emoney_float_share": 0.026974026632726838,
+      "lending_at_risk_bn_xof": 1.747417196465187
+    },
+    {
+      "cap_xof": 75000.0,
+      "expected_holding_xof": 25636.41609473082,
+      "share_for_whom_cap_binds": 0.09145440401280136,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 59.03553898294613,
+      "from_bank_deposits_bn_xof": 9.942827618180402,
+      "from_informal_savings_bn_xof": 27.964202676132373,
+      "from_new_money_bn_xof": 21.12850868863335,
+      "deposit_exposure_share": 0.00017693722654287997,
+      "resources_exposure_share": 0.000147388709710219,
+      "emoney_float_share": 0.03069651569412756,
+      "lending_at_risk_bn_xof": 1.98856552363608
+    },
+    {
+      "cap_xof": 100000.0,
+      "expected_holding_xof": 27423.894728902385,
+      "share_for_whom_cap_binds": 0.05553734879725025,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 63.15174478171642,
+      "from_bank_deposits_bn_xof": 10.6360833316575,
+      "from_informal_savings_bn_xof": 29.913984370286723,
+      "from_new_money_bn_xof": 22.60167707977219,
+      "deposit_exposure_share": 0.00018927403332844218,
+      "resources_exposure_share": 0.00015766526976259234,
+      "emoney_float_share": 0.032836805730925754,
+      "lending_at_risk_bn_xof": 2.1272166663315
+    },
+    {
+      "cap_xof": 125000.0,
+      "expected_holding_xof": 28548.234350637973,
+      "share_for_whom_cap_binds": 0.03622825831920229,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 65.74087406264913,
+      "from_bank_deposits_bn_xof": 11.072147210551432,
+      "from_informal_savings_bn_xof": 31.140414029675895,
+      "from_new_money_bn_xof": 23.5283128224218,
+      "deposit_exposure_share": 0.0001970339921942625,
+      "resources_exposure_share": 0.00016412931549782069,
+      "emoney_float_share": 0.034183066796302584,
+      "lending_at_risk_bn_xof": 2.2144294421102857
+    },
+    {
+      "cap_xof": 150000.0,
+      "expected_holding_xof": 29300.471513626977,
+      "share_for_whom_cap_binds": 0.024882065426180433,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 67.4731258015802,
+      "from_bank_deposits_bn_xof": 11.363894871845087,
+      "from_informal_savings_bn_xof": 31.960954327064304,
+      "from_new_money_bn_xof": 24.148276602670812,
+      "deposit_exposure_share": 0.00020222577706894768,
+      "resources_exposure_share": 0.00016845407229843342,
+      "emoney_float_share": 0.03508378005489819,
+      "lending_at_risk_bn_xof": 2.272778974369017
+    },
+    {
+      "cap_xof": 175000.0,
+      "expected_holding_xof": 29827.1492114734,
+      "share_for_whom_cap_binds": 0.017771258360679165,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 68.68595920418095,
+      "from_bank_deposits_bn_xof": 11.568161550177843,
+      "from_informal_savings_bn_xof": 32.53545435987518,
+      "from_new_money_bn_xof": 24.582343294127924,
+      "deposit_exposure_share": 0.00020586079729933347,
+      "resources_exposure_share": 0.0001714820441503448,
+      "emoney_float_share": 0.035714413063738015,
+      "lending_at_risk_bn_xof": 2.313632310035568
+    },
+    {
+      "cap_xof": 200000.0,
+      "expected_holding_xof": 30209.065900885977,
+      "share_for_whom_cap_binds": 0.013090546066442887,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 69.56543695656022,
+      "from_bank_deposits_bn_xof": 11.716284118999619,
+      "from_informal_savings_bn_xof": 32.95204908468642,
+      "from_new_money_bn_xof": 24.897103752874184,
+      "deposit_exposure_share": 0.00020849670707491985,
+      "resources_exposure_share": 0.00017367775699340824,
+      "emoney_float_share": 0.03617171222782874,
+      "lending_at_risk_bn_xof": 2.3432568237999236
+    },
+    {
+      "cap_xof": 225000.0,
+      "expected_holding_xof": 30493.881685932818,
+      "share_for_whom_cap_binds": 0.009887481428015987,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 70.22131074636609,
+      "from_bank_deposits_bn_xof": 11.826747073072186,
+      "from_informal_savings_bn_xof": 33.26272614301552,
+      "from_new_money_bn_xof": 25.131837530278382,
+      "deposit_exposure_share": 0.00021046244654862806,
+      "resources_exposure_share": 0.00017531521797500718,
+      "emoney_float_share": 0.03651274477244493,
+      "lending_at_risk_bn_xof": 2.3653494146144367
+    },
+    {
+      "cap_xof": 250000.0,
+      "expected_holding_xof": 30711.22310262925,
+      "share_for_whom_cap_binds": 0.007625297947051579,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 70.72180456073464,
+      "from_bank_deposits_bn_xof": 11.91104076812373,
+      "from_informal_savings_bn_xof": 33.49980216034798,
+      "from_new_money_bn_xof": 25.310961632262917,
+      "deposit_exposure_share": 0.00021196249192708763,
+      "resources_exposure_share": 0.000176564755775264,
+      "emoney_float_share": 0.036772984900548374,
+      "lending_at_risk_bn_xof": 2.3822081536247453
+    },
+    {
+      "cap_xof": 275000.0,
+      "expected_holding_xof": 30880.298002903495,
+      "share_for_whom_cap_binds": 0.005985154473673204,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 71.11115024108616,
+      "from_bank_deposits_bn_xof": 11.976614777446093,
+      "from_informal_savings_bn_xof": 33.68422906156713,
+      "from_new_money_bn_xof": 25.450306402072943,
+      "deposit_exposure_share": 0.00021312941182033619,
+      "resources_exposure_share": 0.00017753680004634002,
+      "emoney_float_share": 0.03697543169773615,
+      "lending_at_risk_bn_xof": 2.3953229554892177
+    },
+    {
+      "cap_xof": 300000.0,
+      "expected_holding_xof": 31013.997891675263,
+      "share_for_whom_cap_binds": 0.004769329423761182,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 71.4190343449498,
+      "from_bank_deposits_bn_xof": 12.028468942307335,
+      "from_informal_savings_bn_xof": 33.830068900239375,
+      "from_new_money_bn_xof": 25.560496502403087,
+      "deposit_exposure_share": 0.00021405218072145533,
+      "resources_exposure_share": 0.0001783054665409723,
+      "emoney_float_share": 0.03713552118601799,
+      "lending_at_risk_bn_xof": 2.405693788461466
+    },
+    {
+      "cap_xof": 325000.0,
+      "expected_holding_xof": 31121.229763063944,
+      "share_for_whom_cap_binds": 0.0038507240638445683,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 71.66596789838366,
+      "from_bank_deposits_bn_xof": 12.07005775130672,
+      "from_informal_savings_bn_xof": 33.94703742555015,
+      "from_new_money_bn_xof": 25.648872721526786,
+      "deposit_exposure_share": 0.00021479227285642485,
+      "resources_exposure_share": 0.00017892196328940188,
+      "emoney_float_share": 0.03726391841638085,
+      "lending_at_risk_bn_xof": 2.4140115502613435
+    },
+    {
+      "cap_xof": 350000.0,
+      "expected_holding_xof": 31208.30171203911,
+      "share_for_whom_cap_binds": 0.0031451061117632184,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 71.86647718248366,
+      "from_bank_deposits_bn_xof": 12.103827735997248,
+      "from_informal_savings_bn_xof": 34.04201550749226,
+      "from_new_money_bn_xof": 25.720633938994155,
+      "deposit_exposure_share": 0.00021539322538833959,
+      "resources_exposure_share": 0.00017942255674848688,
+      "emoney_float_share": 0.03736817657159092,
+      "lending_at_risk_bn_xof": 2.420765547199449
+    },
+    {
+      "cap_xof": 375000.0,
+      "expected_holding_xof": 31279.777668622588,
+      "share_for_whom_cap_binds": 0.002595166921362413,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.03107201530409,
+      "from_bank_deposits_bn_xof": 12.131548970998585,
+      "from_informal_savings_bn_xof": 34.11998148093352,
+      "from_new_money_bn_xof": 25.779541563371993,
+      "deposit_exposure_share": 0.00021588653761558883,
+      "resources_exposure_share": 0.00017983348583378549,
+      "emoney_float_share": 0.037453760407292064,
+      "lending_at_risk_bn_xof": 2.4263097941997165
+    },
+    {
+      "cap_xof": 400000.0,
+      "expected_holding_xof": 31339.02180056844,
+      "share_for_whom_cap_binds": 0.0021610140009494794,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.167499402349,
+      "from_bank_deposits_bn_xof": 12.154526215132464,
+      "from_informal_savings_bn_xof": 34.18460498006006,
+      "from_new_money_bn_xof": 25.828368207156483,
+      "deposit_exposure_share": 0.0002162954283262367,
+      "resources_exposure_share": 0.00018017409179575517,
+      "emoney_float_share": 0.03752469810854253,
+      "lending_at_risk_bn_xof": 2.430905243026492
+    },
+    {
+      "cap_xof": 425000.0,
+      "expected_holding_xof": 31388.555006875486,
+      "share_for_whom_cap_binds": 0.001814314306255116,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.28156446983287,
+      "from_bank_deposits_bn_xof": 12.173737173866588,
+      "from_informal_savings_bn_xof": 34.238635801499775,
+      "from_new_money_bn_xof": 25.8691914944665,
+      "deposit_exposure_share": 0.00021663729624230423,
+      "resources_exposure_share": 0.00018045886776983942,
+      "emoney_float_share": 0.037584008147791635,
+      "lending_at_risk_bn_xof": 2.434747434773317
+    },
+    {
+      "cap_xof": 450000.0,
+      "expected_holding_xof": 31430.294099205832,
+      "share_for_whom_cap_binds": 0.0015345827222006392,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.37768125165118,
+      "from_bank_deposits_bn_xof": 12.18992526343599,
+      "from_informal_savings_bn_xof": 34.28416480341372,
+      "from_new_money_bn_xof": 25.903591184801474,
+      "deposit_exposure_share": 0.00021692537080031027,
+      "resources_exposure_share": 0.00018069883387665845,
+      "emoney_float_share": 0.03763398567577537,
+      "lending_at_risk_bn_xof": 2.437985052687197
+    },
+    {
+      "cap_xof": 475000.0,
+      "expected_holding_xof": 31465.71575541387,
+      "share_for_whom_cap_binds": 0.0013067704494765797,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.45925024156706,
+      "from_bank_deposits_bn_xof": 12.203663198579715,
+      "from_informal_savings_bn_xof": 34.32280274600545,
+      "from_new_money_bn_xof": 25.932784296981904,
+      "deposit_exposure_share": 0.00021716984372452272,
+      "resources_exposure_share": 0.00018090247982252742,
+      "emoney_float_share": 0.037676398836089364,
+      "lending_at_risk_bn_xof": 2.4407326397159426
+    },
+    {
+      "cap_xof": 500000.0,
+      "expected_holding_xof": 31495.971074251418,
+      "share_for_whom_cap_binds": 0.0011196627963225847,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.52892218978616,
+      "from_bank_deposits_bn_xof": 12.21539742143767,
+      "from_informal_savings_bn_xof": 34.35580524779344,
+      "from_new_money_bn_xof": 25.957719520555052,
+      "deposit_exposure_share": 0.00021737865965977296,
+      "resources_exposure_share": 0.0001810764234965909,
+      "emoney_float_share": 0.03771262593062925,
+      "lending_at_risk_bn_xof": 2.443079484287533
+    },
+    {
+      "cap_xof": 525000.0,
+      "expected_holding_xof": 31521.966998555225,
+      "share_for_whom_cap_binds": 0.0009647933106290418,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.58878560427297,
+      "from_bank_deposits_bn_xof": 12.225479680719658,
+      "from_informal_savings_bn_xof": 34.384161602024044,
+      "from_new_money_bn_xof": 25.979144321529265,
+      "deposit_exposure_share": 0.00021755807813740797,
+      "resources_exposure_share": 0.00018122587908846083,
+      "emoney_float_share": 0.03774375291403544,
+      "lending_at_risk_bn_xof": 2.445095936143931
+    },
+    {
+      "cap_xof": 550000.0,
+      "expected_holding_xof": 31544.42509122063,
+      "share_for_whom_cap_binds": 0.0008356945287181228,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.64050210006286,
+      "from_bank_deposits_bn_xof": 12.234189827379009,
+      "from_informal_savings_bn_xof": 34.408658889503464,
+      "from_new_money_bn_xof": 25.99765338318039,
+      "deposit_exposure_share": 0.00021771307923486936,
+      "resources_exposure_share": 0.00018135499500264617,
+      "emoney_float_share": 0.03777064377083136,
+      "lending_at_risk_bn_xof": 2.4468379654758015
+    },
+    {
+      "cap_xof": 575000.0,
+      "expected_holding_xof": 31563.924562673947,
+      "share_for_whom_cap_binds": 0.0007273725152563415,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.68540548292557,
+      "from_bank_deposits_bn_xof": 12.241752502387465,
+      "from_informal_savings_bn_xof": 34.42992891296475,
+      "from_new_money_bn_xof": 26.013724067573357,
+      "deposit_exposure_share": 0.0002178476605423834,
+      "resources_exposure_share": 0.00018146710123180534,
+      "emoney_float_share": 0.03779399203563102,
+      "lending_at_risk_bn_xof": 2.4483505004774924
+    },
+    {
+      "cap_xof": 600000.0,
+      "expected_holding_xof": 31580.934175131013,
+      "share_for_whom_cap_binds": 0.0006359328527392183,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.7245752184917,
+      "from_bank_deposits_bn_xof": 12.248349510482813,
+      "from_informal_savings_bn_xof": 34.44848299823291,
+      "from_new_money_bn_xof": 26.02774270977598,
+      "deposit_exposure_share": 0.00021796505735953604,
+      "resources_exposure_share": 0.00018156489278049352,
+      "emoney_float_share": 0.03781435899464003,
+      "lending_at_risk_bn_xof": 2.449669902096562
+    },
+    {
+      "cap_xof": 625000.0,
+      "expected_holding_xof": 31595.836178001646,
+      "share_for_whom_cap_binds": 0.0005583107977392698,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.75889155070219,
+      "from_bank_deposits_bn_xof": 12.25412910327616,
+      "from_informal_savings_bn_xof": 34.4647381029642,
+      "from_new_money_bn_xof": 26.040024344461838,
+      "deposit_exposure_share": 0.00021806790789247014,
+      "resources_exposure_share": 0.00018165056727442762,
+      "emoney_float_share": 0.03783220234541503,
+      "lending_at_risk_bn_xof": 2.4508258206552314
+    },
+    {
+      "cap_xof": 650000.0,
+      "expected_holding_xof": 31608.94445939573,
+      "share_for_whom_cap_binds": 0.0004920741536350581,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.78907730109648,
+      "from_bank_deposits_bn_xof": 12.259213019132043,
+      "from_informal_savings_bn_xof": 34.47903661630886,
+      "from_new_money_bn_xof": 26.05082766565558,
+      "deposit_exposure_share": 0.0002181583785318155,
+      "resources_exposure_share": 0.0001817259293170023,
+      "emoney_float_share": 0.03784789793110258,
+      "lending_at_risk_bn_xof": 2.451842603826408
+    },
+    {
+      "cap_xof": 675000.0,
+      "expected_holding_xof": 31620.518448967025,
+      "share_for_whom_cap_binds": 0.0004352776021274707,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.81572988428127,
+      "from_bank_deposits_bn_xof": 12.263701875247373,
+      "from_informal_savings_bn_xof": 34.491661524133235,
+      "from_new_money_bn_xof": 26.06036648490066,
+      "deposit_exposure_share": 0.00021823825980723299,
+      "resources_exposure_share": 0.00018179247041942508,
+      "emoney_float_share": 0.03786175638741746,
+      "lending_at_risk_bn_xof": 2.4527403750494736
+    },
+    {
+      "cap_xof": 700000.0,
+      "expected_holding_xof": 31630.77386508235,
+      "share_for_whom_cap_binds": 0.0003863539114021819,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.83934605651163,
+      "from_bank_deposits_bn_xof": 12.267679335833538,
+      "from_informal_savings_bn_xof": 34.50284813203182,
+      "from_new_money_bn_xof": 26.068818588646263,
+      "deposit_exposure_share": 0.00021830904056214753,
+      "resources_exposure_share": 0.00018185143078826887,
+      "emoney_float_share": 0.03787403601108134,
+      "lending_at_risk_bn_xof": 2.453535867166707
+    },
+    {
+      "cap_xof": 725000.0,
+      "expected_holding_xof": 31639.891093962528,
+      "share_for_whom_cap_binds": 0.0003440318806964271,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.86034121117692,
+      "from_bank_deposits_bn_xof": 12.271215361882428,
+      "from_informal_savings_bn_xof": 34.51279320529433,
+      "from_new_money_bn_xof": 26.076332644000153,
+      "deposit_exposure_share": 0.0002183719657848407,
+      "resources_exposure_share": 0.00018190384749877227,
+      "emoney_float_share": 0.03788495279283325,
+      "lending_at_risk_bn_xof": 2.4542430723764848
+    },
+    {
+      "cap_xof": 750000.0,
+      "expected_holding_xof": 31648.021774828838,
+      "share_for_whom_cap_binds": 0.0003072738802275543,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.87906454307586,
+      "from_bank_deposits_bn_xof": 12.274368765149617,
+      "from_informal_savings_bn_xof": 34.52166215198329,
+      "from_new_money_bn_xof": 26.08303362594294,
+      "deposit_exposure_share": 0.0002184280820577657,
+      "resources_exposure_share": 0.0001819505923541188,
+      "emoney_float_share": 0.037894688302348094,
+      "lending_at_risk_bn_xof": 2.454873753029923
+    },
+    {
+      "cap_xof": 775000.0,
+      "expected_holding_xof": 31655.294013809053,
+      "share_for_whom_cap_binds": 0.00027522789817846505,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.89581105499948,
+      "from_bank_deposits_bn_xof": 12.277189230315704,
+      "from_informal_savings_bn_xof": 34.52959471026292,
+      "from_new_money_bn_xof": 26.089027114420862,
+      "deposit_exposure_share": 0.0002184782735428454,
+      "resources_exposure_share": 0.00018199240186119023,
+      "emoney_float_share": 0.03790339593126013,
+      "lending_at_risk_bn_xof": 2.4554378460631403
+    },
+    {
+      "cap_xof": 800000.0,
+      "expected_holding_xof": 31661.816541002925,
+      "share_for_whom_cap_binds": 0.0002471904292302707,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.91083113062153,
+      "from_bank_deposits_bn_xof": 12.279718927262575,
+      "from_informal_savings_bn_xof": 34.536709482925986,
+      "from_new_money_bn_xof": 26.094402720432974,
+      "deposit_exposure_share": 0.00021852329067267623,
+      "resources_exposure_share": 0.0001820299011303393,
+      "emoney_float_share": 0.03791120587074747,
+      "lending_at_risk_bn_xof": 2.4559437854525146
+    },
+    {
+      "cap_xof": 825000.0,
+      "expected_holding_xof": 31667.68204666375,
+      "share_for_whom_cap_binds": 0.0002225775369592009,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.92433821705728,
+      "from_bank_deposits_bn_xof": 12.28199380497807,
+      "from_informal_savings_bn_xof": 34.543107576500816,
+      "from_new_money_bn_xof": 26.09923683557839,
+      "deposit_exposure_share": 0.00021856377317616124,
+      "resources_exposure_share": 0.0001820636230557423,
+      "emoney_float_share": 0.03791822910620699,
+      "lending_at_risk_bn_xof": 2.4563987609956133
+    },
+    {
+      "cap_xof": 850000.0,
+      "expected_holding_xof": 31672.96987510338,
+      "share_for_whom_cap_binds": 0.00020090212994772205,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.93651502838806,
+      "from_bank_deposits_bn_xof": 12.284044636360097,
+      "from_informal_savings_bn_xof": 34.54887553976276,
+      "from_new_money_bn_xof": 26.103594852265207,
+      "deposit_exposure_share": 0.0002186002686712837,
+      "resources_exposure_share": 0.00018209402380317934,
+      "emoney_float_share": 0.03792456064288065,
+      "lending_at_risk_bn_xof": 2.4568089272720184
+    },
+    {
+      "cap_xof": 875000.0,
+      "expected_holding_xof": 31677.748212607457,
+      "share_for_whom_cap_binds": 0.0001817559983459116,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.94751858399245,
+      "from_bank_deposits_bn_xof": 12.285897866777677,
+      "from_informal_savings_bn_xof": 34.55408775031221,
+      "from_new_money_bn_xof": 26.107532966902557,
+      "deposit_exposure_share": 0.00021863324776564438,
+      "resources_exposure_share": 0.00018212149538878177,
+      "emoney_float_share": 0.03793028212562003,
+      "lending_at_risk_bn_xof": 2.457179573355535
+    },
+    {
+      "cap_xof": 900000.0,
+      "expected_holding_xof": 31682.075874140697,
+      "share_for_whom_cap_binds": 0.0001647955242837229,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.9574843229712,
+      "from_bank_deposits_bn_xof": 12.287576307026727,
+      "from_informal_savings_bn_xof": 34.558808363512675,
+      "from_new_money_bn_xof": 26.111099652431793,
+      "deposit_exposure_share": 0.00021866311638793064,
+      "resources_exposure_share": 0.00018214637595114622,
+      "emoney_float_share": 0.037935463978250414,
+      "lending_at_risk_bn_xof": 2.457515261405345
+    },
+    {
+      "cap_xof": 925000.0,
+      "expected_holding_xof": 31686.003769977404,
+      "share_for_whom_cap_binds": 0.00014973024720021932,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.96652948150397,
+      "from_bank_deposits_bn_xof": 12.289099702148038,
+      "from_informal_savings_bn_xof": 34.56309291229135,
+      "from_new_money_bn_xof": 26.114336867064576,
+      "deposit_exposure_share": 0.00021869022591029634,
+      "resources_exposure_share": 0.00018216895818327686,
+      "emoney_float_share": 0.037940167159683846,
+      "lending_at_risk_bn_xof": 2.457819940429607
+    },
+    {
+      "cap_xof": 950000.0,
+      "expected_holding_xof": 31689.576115505148,
+      "share_for_whom_cap_binds": 0.00013631366222832675,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.97475587878525,
+      "from_bank_deposits_bn_xof": 12.290485200637518,
+      "from_informal_savings_bn_xof": 34.56698962679302,
+      "from_new_money_bn_xof": 26.117281051354713,
+      "deposit_exposure_share": 0.0002187148814981756,
+      "resources_exposure_share": 0.00018218949628798025,
+      "emoney_float_share": 0.03794444461251313,
+      "lending_at_risk_bn_xof": 2.458097040127503
+    },
+    {
+      "cap_xof": 975000.0,
+      "expected_holding_xof": 31692.83143382104,
+      "share_for_whom_cap_binds": 0.00012433577605530655,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.9822522258031,
+      "from_bank_deposits_bn_xof": 12.291747743293152,
+      "from_informal_savings_bn_xof": 34.570540528011996,
+      "from_new_money_bn_xof": 26.119963954497955,
+      "deposit_exposure_share": 0.00021873734902999435,
+      "resources_exposure_share": 0.00018220821174198527,
+      "emoney_float_share": 0.03794834246349995,
+      "lending_at_risk_bn_xof": 2.4583495486586298
+    },
+    {
+      "cap_xof": 1000000.0,
+      "expected_holding_xof": 31695.80339028503,
+      "share_for_whom_cap_binds": 0.00011361705409596023,
+      "adopters_banked": 484800.0,
+      "adopters_unbanked": 1818000.0,
+      "effective_users": 34542.00000000003,
+      "total_balances_bn_xof": 72.98909604714837,
+      "from_bank_deposits_bn_xof": 12.292900386888146,
+      "from_informal_savings_bn_xof": 34.57378233812291,
+      "from_new_money_bn_xof": 26.122413322137305,
+      "deposit_exposure_share": 0.00021875786085708444,
+      "resources_exposure_share": 0.00018222529809395132,
+      "emoney_float_share": 0.03795190102285168,
+      "lending_at_risk_bn_xof": 2.4585800773776283
+    }
+  ],
+  "cap_calibration": {
+    "digital_euro_share_of_income": 0.0721674284339668,
+    "digital_euro_months_of_income": 0.8660091412076016,
+    "income_scaled_cap_xof": 72450.62943864678,
+    "usability_cap_xof": 43738.7399976592,
+    "usability_percentile": 0.8,
+    "assumed_cap_xof": 300000,
+    "assumed_vs_income_scaled": 4.140750775037067,
+    "assumed_vs_usability": 6.858908144497426,
+    "assumed_in_months_of_income": 3.5859280226445613
+  },
+  "adoption_prior": {
+    "active_account_base": 60600000,
+    "wallet_rate": 0.008,
+    "effective_rate": 0.00012000000000000011,
+    "dormancy": 0.985,
+    "implied_wallets": 484800.0,
+    "implied_active_users": 7272.000000000006,
+    "optimistic_rate": 0.05,
+    "optimistic_wallets": 3030000.0,
+    "optimistic_multiple": 6.25
+  },
+  "adoption_sweep": [
+    {
+      "adoption_rate": 0.008,
+      "deposit_exposure_share": 0.00021405218072145533,
+      "informal_displacement_bn_xof": 5.412811024038301,
+      "effective_users": 11635.20000000001,
+      "total_balances_bn_xof": 24.05693788461467
+    },
+    {
+      "adoption_rate": 0.009076923076923078,
+      "deposit_exposure_share": 0.00024286689735703585,
+      "informal_displacement_bn_xof": 6.141458661889609,
+      "effective_users": 13201.476923076934,
+      "total_balances_bn_xof": 27.295371830620493
+    },
+    {
+      "adoption_rate": 0.010153846153846154,
+      "deposit_exposure_share": 0.00027168161399261637,
+      "informal_displacement_bn_xof": 6.870106299740919,
+      "effective_users": 14767.753846153859,
+      "total_balances_bn_xof": 30.533805776626306
+    },
+    {
+      "adoption_rate": 0.011230769230769232,
+      "deposit_exposure_share": 0.00030049633062819694,
+      "informal_displacement_bn_xof": 7.598753937592229,
+      "effective_users": 16334.030769230785,
+      "total_balances_bn_xof": 33.772239722632136
+    },
+    {
+      "adoption_rate": 0.012307692307692308,
+      "deposit_exposure_share": 0.00032931104726377746,
+      "informal_displacement_bn_xof": 8.327401575443536,
+      "effective_users": 17900.307692307706,
+      "total_balances_bn_xof": 37.01067366863795
+    },
+    {
+      "adoption_rate": 0.013384615384615385,
+      "deposit_exposure_share": 0.000358125763899358,
+      "informal_displacement_bn_xof": 9.056049213294848,
+      "effective_users": 19466.584615384632,
+      "total_balances_bn_xof": 40.24910761464377
+    },
+    {
+      "adoption_rate": 0.014461538461538463,
+      "deposit_exposure_share": 0.0003869404805349385,
+      "informal_displacement_bn_xof": 9.784696851146158,
+      "effective_users": 21032.861538461562,
+      "total_balances_bn_xof": 43.487541560649596
+    },
+    {
+      "adoption_rate": 0.01553846153846154,
+      "deposit_exposure_share": 0.000415755197170519,
+      "informal_displacement_bn_xof": 10.513344488997465,
+      "effective_users": 22599.13846153848,
+      "total_balances_bn_xof": 46.72597550665541
+    },
+    {
+      "adoption_rate": 0.016615384615384615,
+      "deposit_exposure_share": 0.0004445699138060995,
+      "informal_displacement_bn_xof": 11.241992126848778,
+      "effective_users": 24165.415384615404,
+      "total_balances_bn_xof": 49.96440945266123
+    },
+    {
+      "adoption_rate": 0.017692307692307695,
+      "deposit_exposure_share": 0.00047338463044168007,
+      "informal_displacement_bn_xof": 11.970639764700087,
+      "effective_users": 25731.692307692334,
+      "total_balances_bn_xof": 53.202843398667056
+    },
+    {
+      "adoption_rate": 0.01876923076923077,
+      "deposit_exposure_share": 0.0005021993470772606,
+      "informal_displacement_bn_xof": 12.699287402551393,
+      "effective_users": 27297.969230769257,
+      "total_balances_bn_xof": 56.44127734467287
+    },
+    {
+      "adoption_rate": 0.019846153846153847,
+      "deposit_exposure_share": 0.000531014063712841,
+      "informal_displacement_bn_xof": 13.427935040402708,
+      "effective_users": 28864.24615384618,
+      "total_balances_bn_xof": 59.679711290678696
+    },
+    {
+      "adoption_rate": 0.020923076923076926,
+      "deposit_exposure_share": 0.0005598287803484217,
+      "informal_displacement_bn_xof": 14.156582678254017,
+      "effective_users": 30430.52307692311,
+      "total_balances_bn_xof": 62.91814523668452
+    },
+    {
+      "adoption_rate": 0.022000000000000002,
+      "deposit_exposure_share": 0.0005886434969840022,
+      "informal_displacement_bn_xof": 14.885230316105325,
+      "effective_users": 31996.80000000003,
+      "total_balances_bn_xof": 66.15657918269034
+    },
+    {
+      "adoption_rate": 0.023076923076923078,
+      "deposit_exposure_share": 0.0006174582136195826,
+      "informal_displacement_bn_xof": 15.613877953956635,
+      "effective_users": 33563.07692307695,
+      "total_balances_bn_xof": 69.39501312869615
+    },
+    {
+      "adoption_rate": 0.024153846153846158,
+      "deposit_exposure_share": 0.0006462729302551633,
+      "informal_displacement_bn_xof": 16.342525591807945,
+      "effective_users": 35129.353846153885,
+      "total_balances_bn_xof": 72.63344707470199
+    },
+    {
+      "adoption_rate": 0.025230769230769234,
+      "deposit_exposure_share": 0.0006750876468907438,
+      "informal_displacement_bn_xof": 17.071173229659255,
+      "effective_users": 36695.630769230804,
+      "total_balances_bn_xof": 75.87188102070779
+    },
+    {
+      "adoption_rate": 0.02630769230769231,
+      "deposit_exposure_share": 0.0007039023635263242,
+      "informal_displacement_bn_xof": 17.79982086751056,
+      "effective_users": 38261.90769230773,
+      "total_balances_bn_xof": 79.11031496671362
+    },
+    {
+      "adoption_rate": 0.02738461538461539,
+      "deposit_exposure_share": 0.0007327170801619048,
+      "informal_displacement_bn_xof": 18.528468505361875,
+      "effective_users": 39828.184615384656,
+      "total_balances_bn_xof": 82.34874891271946
+    },
+    {
+      "adoption_rate": 0.028461538461538465,
+      "deposit_exposure_share": 0.0007615317967974854,
+      "informal_displacement_bn_xof": 19.257116143213185,
+      "effective_users": 41394.461538461575,
+      "total_balances_bn_xof": 85.58718285872527
+    },
+    {
+      "adoption_rate": 0.02953846153846154,
+      "deposit_exposure_share": 0.0007903465134330659,
+      "informal_displacement_bn_xof": 19.985763781064495,
+      "effective_users": 42960.7384615385,
+      "total_balances_bn_xof": 88.8256168047311
+    },
+    {
+      "adoption_rate": 0.03061538461538462,
+      "deposit_exposure_share": 0.0008191612300686465,
+      "informal_displacement_bn_xof": 20.714411418915805,
+      "effective_users": 44527.015384615435,
+      "total_balances_bn_xof": 92.06405075073691
+    },
+    {
+      "adoption_rate": 0.0316923076923077,
+      "deposit_exposure_share": 0.0008479759467042271,
+      "informal_displacement_bn_xof": 21.443059056767108,
+      "effective_users": 46093.292307692354,
+      "total_balances_bn_xof": 95.30248469674274
+    },
+    {
+      "adoption_rate": 0.03276923076923077,
+      "deposit_exposure_share": 0.0008767906633398074,
+      "informal_displacement_bn_xof": 22.17170669461842,
+      "effective_users": 47659.56923076927,
+      "total_balances_bn_xof": 98.54091864274854
+    },
+    {
+      "adoption_rate": 0.03384615384615385,
+      "deposit_exposure_share": 0.0009056053799753881,
+      "informal_displacement_bn_xof": 22.900354332469732,
+      "effective_users": 49225.8461538462,
+      "total_balances_bn_xof": 101.77935258875436
+    },
+    {
+      "adoption_rate": 0.03492307692307693,
+      "deposit_exposure_share": 0.0009344200966109686,
+      "informal_displacement_bn_xof": 23.629001970321042,
+      "effective_users": 50792.123076923126,
+      "total_balances_bn_xof": 105.01778653476019
+    },
+    {
+      "adoption_rate": 0.036000000000000004,
+      "deposit_exposure_share": 0.0009632348132465492,
+      "informal_displacement_bn_xof": 24.357649608172352,
+      "effective_users": 52358.40000000005,
+      "total_balances_bn_xof": 108.25622048076602
+    },
+    {
+      "adoption_rate": 0.03707692307692308,
+      "deposit_exposure_share": 0.0009920495298821295,
+      "informal_displacement_bn_xof": 25.086297246023655,
+      "effective_users": 53924.676923076964,
+      "total_balances_bn_xof": 111.49465442677182
+    },
+    {
+      "adoption_rate": 0.03815384615384616,
+      "deposit_exposure_share": 0.0010208642465177101,
+      "informal_displacement_bn_xof": 25.81494488387497,
+      "effective_users": 55490.953846153905,
+      "total_balances_bn_xof": 114.73308837277764
+    },
+    {
+      "adoption_rate": 0.039230769230769236,
+      "deposit_exposure_share": 0.0010496789631532905,
+      "informal_displacement_bn_xof": 26.54359252172628,
+      "effective_users": 57057.230769230824,
+      "total_balances_bn_xof": 117.97152231878347
+    },
+    {
+      "adoption_rate": 0.040307692307692315,
+      "deposit_exposure_share": 0.001078493679788871,
+      "informal_displacement_bn_xof": 27.27224015957759,
+      "effective_users": 58623.50769230776,
+      "total_balances_bn_xof": 121.20995626478931
+    },
+    {
+      "adoption_rate": 0.04138461538461539,
+      "deposit_exposure_share": 0.0011073083964244516,
+      "informal_displacement_bn_xof": 28.0008877974289,
+      "effective_users": 60189.78461538468,
+      "total_balances_bn_xof": 124.44839021079511
+    },
+    {
+      "adoption_rate": 0.04246153846153847,
+      "deposit_exposure_share": 0.001136123113060032,
+      "informal_displacement_bn_xof": 28.729535435280212,
+      "effective_users": 61756.0615384616,
+      "total_balances_bn_xof": 127.68682415680094
+    },
+    {
+      "adoption_rate": 0.04353846153846155,
+      "deposit_exposure_share": 0.001164937829695613,
+      "informal_displacement_bn_xof": 29.45818307313152,
+      "effective_users": 63322.33846153854,
+      "total_balances_bn_xof": 130.92525810280677
+    },
+    {
+      "adoption_rate": 0.04461538461538462,
+      "deposit_exposure_share": 0.0011937525463311931,
+      "informal_displacement_bn_xof": 30.18683071098283,
+      "effective_users": 64888.61538461545,
+      "total_balances_bn_xof": 134.16369204881258
+    },
+    {
+      "adoption_rate": 0.0456923076923077,
+      "deposit_exposure_share": 0.001222567262966774,
+      "informal_displacement_bn_xof": 30.915478348834146,
+      "effective_users": 66454.89230769237,
+      "total_balances_bn_xof": 137.40212599481842
+    },
+    {
+      "adoption_rate": 0.04676923076923078,
+      "deposit_exposure_share": 0.0012513819796023543,
+      "informal_displacement_bn_xof": 31.64412598668545,
+      "effective_users": 68021.1692307693,
+      "total_balances_bn_xof": 140.64055994082423
+    },
+    {
+      "adoption_rate": 0.04784615384615385,
+      "deposit_exposure_share": 0.0012801966962379349,
+      "informal_displacement_bn_xof": 32.372773624536755,
+      "effective_users": 69587.44615384623,
+      "total_balances_bn_xof": 143.87899388683005
+    },
+    {
+      "adoption_rate": 0.04892307692307693,
+      "deposit_exposure_share": 0.0013090114128735154,
+      "informal_displacement_bn_xof": 33.10142126238807,
+      "effective_users": 71153.72307692315,
+      "total_balances_bn_xof": 147.1174278328359
+    },
+    {
+      "adoption_rate": 0.05,
+      "deposit_exposure_share": 0.0013378261295090958,
+      "informal_displacement_bn_xof": 33.830068900239375,
+      "effective_users": 72720.00000000006,
+      "total_balances_bn_xof": 150.35586177884167
+    }
+  ],
+  "monte_carlo": {
+    "n_draws": 20000,
+    "cap_xof": 300000,
+    "exposure_percentiles": {
+      "p05": 0.00019542876042597928,
+      "p25": 0.00032582711107757476,
+      "p50": 0.0004602084073957203,
+      "p75": 0.000647618257625771,
+      "p95": 0.001057170582827642
+    },
+    "baseline_point": 0.00021405218072145533,
+    "histogram": [
+      {
+        "lo": 5.580027306115286e-05,
+        "hi": 0.0001579836926908206,
+        "count": 391
+      },
+      {
+        "lo": 0.0001579836926908206,
+        "hi": 0.0002601671123204883,
+        "count": 2327
+      },
+      {
+        "lo": 0.0002601671123204883,
+        "hi": 0.000362350531950156,
+        "count": 3668
+      },
+      {
+        "lo": 0.000362350531950156,
+        "hi": 0.0004645339515798238,
+        "count": 3759
+      },
+      {
+        "lo": 0.0004645339515798238,
+        "hi": 0.0005667173712094915,
+        "count": 2958
+      },
+      {
+        "lo": 0.0005667173712094915,
+        "hi": 0.0006689007908391592,
+        "count": 2288
+      },
+      {
+        "lo": 0.0006689007908391592,
+        "hi": 0.0007710842104688269,
+        "count": 1516
+      },
+      {
+        "lo": 0.0007710842104688269,
+        "hi": 0.0008732676300984947,
+        "count": 1007
+      },
+      {
+        "lo": 0.0008732676300984947,
+        "hi": 0.0009754510497281625,
+        "count": 692
+      },
+      {
+        "lo": 0.0009754510497281625,
+        "hi": 0.0010776344693578302,
+        "count": 478
+      },
+      {
+        "lo": 0.0010776344693578302,
+        "hi": 0.0011798178889874979,
+        "count": 290
+      },
+      {
+        "lo": 0.0011798178889874979,
+        "hi": 0.0012820013086171655,
+        "count": 175
+      },
+      {
+        "lo": 0.0012820013086171655,
+        "hi": 0.0013841847282468334,
+        "count": 132
+      },
+      {
+        "lo": 0.0013841847282468334,
+        "hi": 0.001486368147876501,
+        "count": 93
+      },
+      {
+        "lo": 0.001486368147876501,
+        "hi": 0.001588551567506169,
+        "count": 62
+      },
+      {
+        "lo": 0.001588551567506169,
+        "hi": 0.0016907349871358366,
+        "count": 54
+      },
+      {
+        "lo": 0.0016907349871358366,
+        "hi": 0.0017929184067655042,
+        "count": 32
+      },
+      {
+        "lo": 0.0017929184067655042,
+        "hi": 0.001895101826395172,
+        "count": 24
+      },
+      {
+        "lo": 0.001895101826395172,
+        "hi": 0.00199728524602484,
+        "count": 17
+      },
+      {
+        "lo": 0.00199728524602484,
+        "hi": 0.002099468665654508,
+        "count": 8
+      },
+      {
+        "lo": 0.002099468665654508,
+        "hi": 0.0022016520852841752,
+        "count": 6
+      },
+      {
+        "lo": 0.0022016520852841752,
+        "hi": 0.002303835504913843,
+        "count": 5
+      },
+      {
+        "lo": 0.002303835504913843,
+        "hi": 0.002406018924543511,
+        "count": 5
+      },
+      {
+        "lo": 0.002406018924543511,
+        "hi": 0.0025082023441731784,
+        "count": 2
+      },
+      {
+        "lo": 0.0025082023441731784,
+        "hi": 0.0026103857638028463,
+        "count": 5
+      },
+      {
+        "lo": 0.0026103857638028463,
+        "hi": 0.002712569183432514,
+        "count": 0
+      },
+      {
+        "lo": 0.002712569183432514,
+        "hi": 0.002814752603062182,
+        "count": 1
+      },
+      {
+        "lo": 0.002814752603062182,
+        "hi": 0.0029169360226918494,
+        "count": 1
+      },
+      {
+        "lo": 0.0029169360226918494,
+        "hi": 0.0030191194423215173,
+        "count": 1
+      },
+      {
+        "lo": 0.0030191194423215173,
+        "hi": 0.003121302861951185,
+        "count": 1
+      },
+      {
+        "lo": 0.003121302861951185,
+        "hi": 0.0032234862815808526,
+        "count": 0
+      },
+      {
+        "lo": 0.0032234862815808526,
+        "hi": 0.0033256697012105205,
+        "count": 0
+      },
+      {
+        "lo": 0.0033256697012105205,
+        "hi": 0.0034278531208401884,
+        "count": 0
+      },
+      {
+        "lo": 0.0034278531208401884,
+        "hi": 0.003530036540469856,
+        "count": 0
+      },
+      {
+        "lo": 0.003530036540469856,
+        "hi": 0.0036322199600995237,
+        "count": 0
+      },
+      {
+        "lo": 0.0036322199600995237,
+        "hi": 0.0037344033797291915,
+        "count": 0
+      },
+      {
+        "lo": 0.0037344033797291915,
+        "hi": 0.003836586799358859,
+        "count": 1
+      },
+      {
+        "lo": 0.003836586799358859,
+        "hi": 0.003938770218988526,
+        "count": 0
+      },
+      {
+        "lo": 0.003938770218988526,
+        "hi": 0.004040953638618194,
+        "count": 0
+      },
+      {
+        "lo": 0.004040953638618194,
+        "hi": 0.004143137058247862,
+        "count": 1
+      }
+    ],
+    "variance_attribution": [
+      {
+        "parameter": "adoption_rate",
+        "src_share": 0.8021584835878236,
+        "spearman_rho": 0.8849558918458896
+      },
+      {
+        "parameter": "mean_balance",
+        "src_share": 0.08110231435777869,
+        "spearman_rho": 0.2677421431053553
+      },
+      {
+        "parameter": "sigma",
+        "src_share": 0.003017197374853341,
+        "spearman_rho": -0.0639262766408157
+      },
+      {
+        "parameter": "deposit_share",
+        "src_share": 0.11372200467954442,
+        "spearman_rho": 0.32507113444617775
+      }
+    ],
+    "attribution_r2": 0.9993457869739577
+  },
+  "tornado": {
+    "outcome": "deposit_exposure_share",
+    "baseline": 0.00021405218072145533,
+    "bars": [
+      {
+        "parameter": "adoption_rate",
+        "low": 0.00021405218072145533,
+        "high": 0.0013378261295090958,
+        "low_input": 0.008,
+        "high_input": 0.05,
+        "swing": 0.0011237739487876405
+      },
+      {
+        "parameter": "median_balance",
+        "low": 0.00013042719579586383,
+        "high": 0.00033164687570073426,
+        "low_input": 10398.122151618702,
+        "high_input": 27728.325737649873,
+        "swing": 0.00020121967990487043
+      },
+      {
+        "parameter": "sigma",
+        "low": 0.0001528068450108139,
+        "high": 0.00032354523043547334,
+        "low_input": 0.7,
+        "high_input": 1.6,
+        "swing": 0.00017073838542465942
+      },
+      {
+        "parameter": "deposit_share",
+        "low": 0.00010702609036072766,
+        "high": 0.00025418696460672815,
+        "low_input": 0.4,
+        "high_input": 0.95,
+        "swing": 0.00014716087424600048
+      },
+      {
+        "parameter": "holding_cap",
+        "low": 0.00015548049520165949,
+        "high": 0.00021875786085708444,
+        "low_input": 50000,
+        "high_input": 1000000,
+        "swing": 6.327736565542495e-05
+      },
+      {
+        "parameter": "adoption_unbanked",
+        "low": 0.00021405218072145533,
+        "high": 0.00021405218072145533,
+        "low_input": 0.005,
+        "high_input": 0.1,
+        "swing": 0.0
+      },
+      {
+        "parameter": "informal_share",
+        "low": 0.00021405218072145533,
+        "high": 0.00021405218072145533,
+        "low_input": 0.2,
+        "high_input": 0.9,
+        "swing": 0.0
+      }
+    ]
+  },
+  "tornado_informal": {
+    "outcome": "from_informal_savings_bn_xof",
+    "baseline": 33.830068900239375,
+    "bars": [
+      {
+        "parameter": "adoption_unbanked",
+        "low": 5.638344816706563,
+        "high": 112.76689633413126,
+        "low_input": 0.005,
+        "high_input": 0.1,
+        "swing": 107.1285515174247
+      },
+      {
+        "parameter": "informal_share",
+        "low": 11.276689633413126,
+        "high": 50.74510335035907,
+        "low_input": 0.2,
+        "high_input": 0.9,
+        "swing": 39.46841371694594
+      },
+      {
+        "parameter": "median_balance",
+        "low": 20.61348314867607,
+        "high": 52.41542794700607,
+        "low_input": 10398.122151618702,
+        "high_input": 27728.325737649873,
+        "swing": 31.801944798330002
+      },
+      {
+        "parameter": "sigma",
+        "low": 24.150494882698844,
+        "high": 51.13499615413528,
+        "low_input": 0.7,
+        "high_input": 1.6,
+        "swing": 26.984501271436436
+      },
+      {
+        "parameter": "holding_cap",
+        "low": 24.5730543252917,
+        "high": 34.57378233812291,
+        "low_input": 50000,
+        "high_input": 1000000,
+        "swing": 10.00072801283121
+      },
+      {
+        "parameter": "adoption_rate",
+        "low": 33.830068900239375,
+        "high": 33.830068900239375,
+        "low_input": 0.008,
+        "high_input": 0.05,
+        "swing": 0.0
+      },
+      {
+        "parameter": "deposit_share",
+        "low": 33.830068900239375,
+        "high": 33.830068900239375,
+        "low_input": 0.4,
+        "high_input": 0.95,
+        "swing": 0.0
+      }
+    ]
+  },
+  "fee_burden": {
+    "monthly_sent_xof": 45000,
+    "transfers_per_month": 6,
+    "threshold_xof": 8000,
+    "fee_rate": 0.008,
+    "fee_basis": "excess",
+    "as_is_annual_xof": 2486.9419791358932,
+    "one_per_day_annual_xof": 1309.3217465157527,
+    "split_large_annual_xof": 0.0,
+    "annual_saving_xof": 2486.9419791358932,
+    "share_of_sending": 0.004605448109510913,
+    "benefit_ceiling_annual_xof": 2486.9419791358932
+  },
+  "threshold_response": {
+    "daily_threshold_xof": 8000,
+    "monthly_free_capacity_xof": 240000,
+    "assumed_median_monthly_sending_xof": 41830.17591339648,
+    "share_able_to_reach_zero": 0.9596831464066453,
+    "bceao_estimate": 0.75
+  },
+  "break_even": {
+    "pilot_cost_mn_xof": 15000.0,
+    "years": 5,
+    "scenarios": [
+      {
+        "key": "wallets",
+        "scenario": "eNaira rate, wallets opened",
+        "adopters": 484800.0,
+        "required_annual_benefit_xof": 6188.118811881188,
+        "benefit_ceiling_xof": 2486.9419791358932,
+        "ratio": 2.4882441423226513,
+        "clears": false
+      },
+      {
+        "key": "active",
+        "scenario": "eNaira rate, users transacting",
+        "adopters": 7272.000000000006,
+        "required_annual_benefit_xof": 412541.2541254122,
+        "benefit_ceiling_xof": 2486.9419791358932,
+        "ratio": 165.88294282150997,
+        "clears": false
+      },
+      {
+        "key": "optimistic",
+        "scenario": "Optimistic, 5% of active accounts",
+        "adopters": 3030000.0,
+        "required_annual_benefit_xof": 990.0990099009902,
+        "benefit_ceiling_xof": 2486.9419791358932,
+        "ratio": 0.3981190627716243,
+        "clears": true
+      }
+    ]
+  },
+  "break_even_sweep": [
+    {
+      "pilot_cost_mn_xof": 5000.0,
+      "years": 5,
+      "scenarios": [
+        {
+          "key": "wallets",
+          "scenario": "eNaira rate, wallets opened",
+          "adopters": 484800.0,
+          "required_annual_benefit_xof": 2062.7062706270626,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 0.8294147141075504,
+          "clears": true
+        },
+        {
+          "key": "active",
+          "scenario": "eNaira rate, users transacting",
+          "adopters": 7272.000000000006,
+          "required_annual_benefit_xof": 137513.7513751374,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 55.29431427383665,
+          "clears": false
+        },
+        {
+          "key": "optimistic",
+          "scenario": "Optimistic, 5% of active accounts",
+          "adopters": 3030000.0,
+          "required_annual_benefit_xof": 330.03300330033005,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 0.1327063542572081,
+          "clears": true
+        }
+      ]
+    },
+    {
+      "pilot_cost_mn_xof": 10000.0,
+      "years": 5,
+      "scenarios": [
+        {
+          "key": "wallets",
+          "scenario": "eNaira rate, wallets opened",
+          "adopters": 484800.0,
+          "required_annual_benefit_xof": 4125.412541254125,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 1.6588294282151008,
+          "clears": false
+        },
+        {
+          "key": "active",
+          "scenario": "eNaira rate, users transacting",
+          "adopters": 7272.000000000006,
+          "required_annual_benefit_xof": 275027.5027502748,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 110.5886285476733,
+          "clears": false
+        },
+        {
+          "key": "optimistic",
+          "scenario": "Optimistic, 5% of active accounts",
+          "adopters": 3030000.0,
+          "required_annual_benefit_xof": 660.0660066006601,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 0.2654127085144162,
+          "clears": true
+        }
+      ]
+    },
+    {
+      "pilot_cost_mn_xof": 15000.0,
+      "years": 5,
+      "scenarios": [
+        {
+          "key": "wallets",
+          "scenario": "eNaira rate, wallets opened",
+          "adopters": 484800.0,
+          "required_annual_benefit_xof": 6188.118811881188,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 2.4882441423226513,
+          "clears": false
+        },
+        {
+          "key": "active",
+          "scenario": "eNaira rate, users transacting",
+          "adopters": 7272.000000000006,
+          "required_annual_benefit_xof": 412541.2541254122,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 165.88294282150997,
+          "clears": false
+        },
+        {
+          "key": "optimistic",
+          "scenario": "Optimistic, 5% of active accounts",
+          "adopters": 3030000.0,
+          "required_annual_benefit_xof": 990.0990099009902,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 0.3981190627716243,
+          "clears": true
+        }
+      ]
+    },
+    {
+      "pilot_cost_mn_xof": 25000.0,
+      "years": 5,
+      "scenarios": [
+        {
+          "key": "wallets",
+          "scenario": "eNaira rate, wallets opened",
+          "adopters": 484800.0,
+          "required_annual_benefit_xof": 10313.531353135313,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 4.147073570537752,
+          "clears": false
+        },
+        {
+          "key": "active",
+          "scenario": "eNaira rate, users transacting",
+          "adopters": 7272.000000000006,
+          "required_annual_benefit_xof": 687568.756875687,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 276.47157136918327,
+          "clears": false
+        },
+        {
+          "key": "optimistic",
+          "scenario": "Optimistic, 5% of active accounts",
+          "adopters": 3030000.0,
+          "required_annual_benefit_xof": 1650.1650165016501,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 0.6635317712860404,
+          "clears": true
+        }
+      ]
+    },
+    {
+      "pilot_cost_mn_xof": 50000.0,
+      "years": 5,
+      "scenarios": [
+        {
+          "key": "wallets",
+          "scenario": "eNaira rate, wallets opened",
+          "adopters": 484800.0,
+          "required_annual_benefit_xof": 20627.062706270626,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 8.294147141075504,
+          "clears": false
+        },
+        {
+          "key": "active",
+          "scenario": "eNaira rate, users transacting",
+          "adopters": 7272.000000000006,
+          "required_annual_benefit_xof": 1375137.513751374,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 552.9431427383665,
+          "clears": false
+        },
+        {
+          "key": "optimistic",
+          "scenario": "Optimistic, 5% of active accounts",
+          "adopters": 3030000.0,
+          "required_annual_benefit_xof": 3300.3300330033003,
+          "benefit_ceiling_xof": 2486.9419791358932,
+          "ratio": 1.3270635425720807,
+          "clears": false
+        }
+      ]
+    }
+  ],
+  "cost_effectiveness": {
+    "instrument_a": {
+      "new_threshold_xof": 20000,
+      "households_reached": 9500000.0,
+      "annual_relief_xof": 15739488735.718811,
+      "annual_cost_xof": 15739488735.718811,
+      "relief_per_xof": 1.0
+    },
+    "instrument_b": {
+      "adopters": 7272.000000000006,
+      "annual_relief_xof": 18085042.07227623,
+      "annual_cost_xof": 3000000000.0,
+      "relief_per_xof": 0.00602834735742541
+    }
+  }
+}

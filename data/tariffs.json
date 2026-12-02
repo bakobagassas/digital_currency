@@ -1,0 +1,56 @@
+{
+  "_comment": [
+    "Only the regulated layer. An earlier version of this file also carried a",
+    "per-provider fee table seeded with placeholder rates for Wave and Orange",
+    "Money. Those rates could not be verified against published grids, and an",
+    "unverified number shown to a reader is worse than no number, so the whole",
+    "layer was removed rather than flagged.",
+    "",
+    "Everything below comes from the BCEAO communique of 2 October 2026, in",
+    "force from 2 November 2026. The 0.8% is a regulatory CEILING, so every",
+    "fee the site reports is the worst lawful case and a real bill can only be",
+    "the same or lower. That is the honest direction for the error to run: it",
+    "never understates what someone will pay.",
+    "",
+    "To add real provider rates later, add an `operators` array here and a",
+    "selector in the interface. Do not do it with estimates."
+  ],
+
+  "schema_version": 2,
+  "currency": "XOF",
+  "updated": "2026-12-02",
+
+  "regulated": {
+    "pi_spi": {
+      "label": "PI-SPI, the BCEAO interoperable instant payment platform",
+      "effective_from": "2026-11-02",
+      "status": "observed",
+      "source": "BCEAO communique of 2 October 2026, in force 2 November 2026",
+      "source_url": "https://www.ecofinagency.com/news/0510-59448-from-free-transfers-to-cfaf-8-000-bceao-reworks-its-instant-payment-promise",
+      "last_verified": "2026-12-02",
+      "rules": {
+        "send_free_threshold_daily_xof": 8000,
+        "threshold_basis": "cumulative per user, per day, per participant",
+        "threshold_unlimited_operations": true,
+        "send_fee_ceiling_above_threshold": 0.008,
+        "send_fee_ceiling_is_pre_tax": true,
+        "receive_fee": 0.0,
+        "receive_limit": null,
+        "routing_mandatory_from": "2026-11-02",
+        "cross_border_same_terms_from": "2027-06-01"
+      },
+      "ambiguity": {
+        "issue": "Available reporting of the communique does not settle how the charge applies to the transaction that crosses the daily threshold.",
+        "readings": ["excess", "full"],
+        "default": "excess",
+        "note": "The interface exposes both readings so a reader sees the range rather than a false point estimate."
+      },
+      "bceao_estimate_share_free": 0.75,
+      "participants_authorised": 175,
+      "participants_as_of": "2026-09-30",
+      "participants_source_url": "https://www.financialafrik.com/en/2026/10/01/bceao-list-of-175-participants-authorized-to-open-pi-spi-services-to-the-public-as-of-september-30-2026/",
+      "people_with_access": 38000000,
+      "access_as_of": "2026-10"
+    }
+  }
+}

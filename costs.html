@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your costs</title>
+<meta name="description" content="What a transfer costs in the WAEMU under the PI-SPI schedule in force since 2 November 2026, and whether a retail e-CFA would do better than changing the price.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The cost of paying in West Africa">
+<meta property="og:title" content="What your transfers cost">
+<meta property="og:description" content="Price a month of transfers against the BCEAO schedule in force since 2 November 2026, and find the cheapest lawful way to send the same money.">
+<meta property="og:locale" content="en">
+<meta property="og:locale:alternate" content="fr">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What your transfers cost">
+<meta name="twitter:description" content="Price a month of transfers against the BCEAO schedule in force since 2 November 2026, and find the cheapest lawful way to send the same money.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="costs" data-title-key="nav.costs">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">eC</span>
+      <span class="brand-name">e&#8209;CFA<em>&middot;</em>UEMOA</span>
+    </a>
+    <nav class="topnav" aria-label="Pages">
+      <a href="index.html" data-i18n="nav.home">home</a>
+      <a href="costs.html" aria-current="page" data-i18n="nav.costs">your costs</a>
+      <a href="saving.html" data-i18n="nav.saving">saving</a>
+      <a href="lab.html" data-i18n="nav.lab">policy lab</a>
+      <a href="method.html" data-i18n="nav.method">method</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="cta" href="lab.html" data-i18n="nav.cta">Open the policy lab</a>
+  </div>
+</header>
+<noscript><p class="note is-accent" style="margin:20px 32px">This page works out fees and model results in your browser, so it needs JavaScript switched on. With it off you can still read the written argument, the sources and the method, but the calculators and charts will be blank.</p></noscript>
+
+<div class="shell">
+  <aside class="rail">
+    <p class="rail-title" data-i18n="rail.sections"></p>
+    <button data-panel="one" data-i18n="costs.tab1"></button>
+    <button data-panel="month" data-i18n="costs.tab2"></button>
+    <button data-panel="plan" data-i18n="costs.tab3"></button>
+    <button data-panel="rights" data-i18n="costs.tab4"></button>
+  </aside>
+  <main>
+  <div class="wrap-wide">
+    <p class="kicker" data-i18n="costs.kicker"></p>
+    <h1 data-i18n="costs.h1"></h1>
+    <p class="standfirst" data-i18n="costs.standfirst"></p>
+
+    <section class="panel" id="one">
+      <div class="grid g2">
+        <div class="card">
+          <div class="field">
+            <label for="t1-amount" data-i18n="costs.t1.amount"></label>
+            <input type="number" id="t1-amount" min="0" step="500" value="25000">
+          </div>
+          <div class="field">
+            <label for="t1-already" data-i18n="costs.t1.already"></label>
+            <input type="number" id="t1-already" min="0" step="500" value="0">
+            <p class="hint" data-i18n="costs.t1.already.hint"></p>
+          </div>
+          <div class="field">
+            <label for="t1-basis" data-i18n="costs.t1.basis"></label>
+            <select id="t1-basis">
+              <option value="excess" data-i18n="costs.t1.basis.excess"></option>
+              <option value="full" data-i18n="costs.t1.basis.full"></option>
+            </select>
+            <p class="hint" data-i18n="costs.t1.basis.hint"></p>
+          </div>
+          <p class="err" id="t1-err"></p>
+        </div>
+        <div id="t1-out">
+          <div class="statbox stat cost"><p class="label" data-i18n="costs.t1.fee"></p>
+            <p class="value" id="t1-fee">&mdash;</p></div>
+          <div class="statbox stat" style="margin-top:14px"><p class="label" data-i18n="costs.t1.total"></p>
+            <p class="value" id="t1-total">&mdash;</p></div>
+          <div class="statbox stat good" style="margin-top:14px"><p class="label" data-i18n="costs.t1.free"></p>
+            <p class="value" id="t1-free">&mdash;</p></div>
+          <div class="reading-split">
+            <div class="reading"><p class="rl" data-i18n="costs.t1.basis.excess"></p>
+              <p class="rv" id="t1-read-excess">&mdash;</p></div>
+            <div class="reading"><p class="rl" data-i18n="costs.t1.basis.full"></p>
+              <p class="rv" id="t1-read-full">&mdash;</p></div>
+          </div>
+          <p class="small muted" style="margin-top:10px" data-i18n="costs.t1.bothnote"></p>
+          <p id="t1-isfree" hidden><span class="chip observed" data-i18n="costs.t1.isfree"></span></p>
+        </div>
+      </div>
+      <div class="card card-soft" id="t1-advice" hidden style="margin-top:16px">
+        <h3 data-i18n="costs.t1.advice.h"></h3>
+        <p class="small" data-i18n="costs.t1.advice.p"></p>
+      </div>
+      <p class="note" data-i18n="costs.t1.ceiling"></p>
+    </section>
+
+    <section class="panel" id="month" hidden>
+      <div class="wrap"><p data-i18n="costs.t2.p"></p></div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="rows" id="t2-rows"></div>
+          <button class="btn" id="t2-add" data-i18n="costs.t2.add"></button>
+          <button class="btn btn-ghost" id="t2-reset" data-i18n="costs.t2.reset"></button>
+        </div>
+        <div id="t2-out">
+          <div class="grid g3">
+            <div class="statbox stat"><p class="label" data-i18n="costs.t2.sent"></p>
+              <p class="value" id="t2-sent">&mdash;</p></div>
+            <div class="statbox stat cost"><p class="label" data-i18n="costs.t2.fee"></p>
+              <p class="value" id="t2-fee">&mdash;</p></div>
+          </div>
+          <div class="grid g3" style="margin-top:14px">
+            <div class="statbox stat cost"><p class="label" data-i18n="costs.t2.annual"></p>
+              <p class="value" id="t2-annual">&mdash;</p></div>
+            <div class="statbox stat"><p class="label" data-i18n="costs.t2.share"></p>
+              <p class="value" id="t2-share">&mdash;</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="t2-empty" hidden data-i18n="costs.t2.empty"></p>
+      <h2 data-i18n="costs.t2.bydaytitle"></h2>
+      <table id="t2-table"><thead><tr>
+        <th class="num" style="width:72px" data-i18n="costs.t2.th.day"></th>
+        <th class="num" data-i18n="costs.t2.th.total"></th>
+        <th class="num" data-i18n="costs.t2.th.over"></th>
+        <th class="num" data-i18n="costs.t2.th.fee"></th>
+      </tr></thead><tbody></tbody></table>
+    </section>
+
+    <section class="panel" id="plan" hidden>
+      <div class="wrap"><p data-i18n="costs.t3.p"></p></div>
+      <figure id="t3-figure"><div id="t3-chart"></div></figure>
+      <p class="note" id="t3-empty" hidden data-i18n="costs.t2.empty"></p>
+      <div class="grid g3" id="t3-out">
+        <div class="statbox stat cost"><p class="label" data-i18n="costs.t3.asis"></p>
+          <p class="value" id="t3-asis">&mdash;</p></div>
+        <div class="statbox stat"><p class="label" data-i18n="costs.t3.oneper"></p>
+          <p class="value" id="t3-oneper">&mdash;</p></div>
+        <div class="statbox stat good"><p class="label" data-i18n="costs.t3.split"></p>
+          <p class="value" id="t3-split">&mdash;</p></div>
+        <div class="statbox stat good"><p class="label" data-i18n="costs.t3.saving"></p>
+          <p class="value" id="t3-saving">&mdash;</p></div>
+      </div>
+      <p class="note" data-i18n="costs.t3.simnote"></p>
+      <div class="card card-soft" style="margin-top:20px">
+        <h3 data-i18n="costs.t3.caveat.h"></h3>
+        <p class="small" data-i18n="costs.t3.caveat.p"></p>
+      </div>
+      <div class="wrap">
+        <h2 data-i18n="costs.t3.policy.h"></h2>
+        <p data-i18n="costs.t3.policy.p"></p>
+        <p><a href="lab.html#adoption" data-i18n="nav.lab"></a> &rarr;</p>
+      </div>
+    </section>
+
+    <section class="panel" id="rights" hidden>
+      <div class="wrap">
+        <div class="card"><h3 data-i18n="costs.t4.r1.h"></h3><p class="small" data-i18n="costs.t4.r1.p"></p></div>
+        <div class="card"><h3 data-i18n="costs.t4.r2.h"></h3><p class="small" data-i18n="costs.t4.r2.p"></p></div>
+        <div class="card"><h3 data-i18n="costs.t4.r3.h"></h3><p class="small" data-i18n="costs.t4.r3.p"></p></div>
+        <div class="card"><h3 data-i18n="costs.t4.r4.h"></h3><p class="small" data-i18n="costs.t4.r4.p"></p></div>
+        <div class="card"><h3 data-i18n="costs.t4.r5.h"></h3><p class="small" data-i18n="costs.t4.r5.p"></p></div>
+        <p class="note" data-i18n="costs.t4.verify"></p>
+      </div>
+    </section>
+  </div>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span data-i18n="footer.course"></span>
+    <span data-i18n="footer.author"></span>
+    <span data-i18n="footer.disclaimer"></span>
+  </div>
+</footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

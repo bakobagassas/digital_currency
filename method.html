@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method</title>
+<meta name="description" content="What a transfer costs in the WAEMU under the PI-SPI schedule in force since 2 November 2026, and whether a retail e-CFA would do better than changing the price.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The cost of paying in West Africa">
+<meta property="og:title" content="Data, code and sources">
+<meta property="og:description" content="Every input with its status, source and date, the Python that produced the results, and the full reference list.">
+<meta property="og:locale" content="en">
+<meta property="og:locale:alternate" content="fr">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Data, code and sources">
+<meta name="twitter:description" content="Every input with its status, source and date, the Python that produced the results, and the full reference list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="method" data-title-key="nav.method">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">eC</span>
+      <span class="brand-name">e&#8209;CFA<em>&middot;</em>UEMOA</span>
+    </a>
+    <nav class="topnav" aria-label="Pages">
+      <a href="index.html" data-i18n="nav.home">home</a>
+      <a href="costs.html" data-i18n="nav.costs">your costs</a>
+      <a href="saving.html" data-i18n="nav.saving">saving</a>
+      <a href="lab.html" data-i18n="nav.lab">policy lab</a>
+      <a href="method.html" aria-current="page" data-i18n="nav.method">method</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="cta" href="lab.html" data-i18n="nav.cta">Open the policy lab</a>
+  </div>
+</header>
+<noscript><p class="note is-accent" style="margin:20px 32px">This page works out fees and model results in your browser, so it needs JavaScript switched on. With it off you can still read the written argument, the sources and the method, but the calculators and charts will be blank.</p></noscript>
+
+<div class="shell">
+  <aside class="rail">
+    <p class="rail-title" data-i18n="rail.sections"></p>
+    <button data-panel="inputs" data-i18n="method.tab1"></button>
+    <button data-panel="code" data-i18n="method.tab2"></button>
+    <button data-panel="sources" data-i18n="method.tab3"></button>
+  </aside>
+  <main>
+  <div class="wrap-wide">
+    <p class="kicker" data-i18n="method.kicker"></p>
+    <h1 data-i18n="method.h1"></h1>
+    <p class="standfirst" data-i18n="method.standfirst"></p>
+
+    <section class="panel" id="inputs">
+      <div class="wrap">
+        <h2 style="margin-top:0" data-i18n="method.t1.h"></h2>
+        <p data-i18n="method.t1.p"></p>
+        <div class="legend" style="margin-bottom:10px">
+          <span class="legend-item"><span class="chip observed">observed</span></span>
+          <span class="legend-item"><span class="chip derived">derived</span></span>
+          <span class="legend-item"><span class="chip assumed">assumed</span></span>
+        </div>
+        <p class="small muted" data-i18n="method.t1.scrollhint"></p>
+      </div>
+
+      <div class="explain-layout">
+        <div class="explain-table">
+          <table id="inputs-table"><thead><tr>
+            <th data-i18n="method.t1.th.input"></th>
+            <th class="num" data-i18n="method.t1.th.value"></th>
+            <th data-i18n="method.t1.th.status"></th>
+            <th data-i18n="method.t1.th.source"></th>
+          </tr></thead><tbody></tbody></table>
+        </div>
+
+        <aside class="explain-panel" aria-live="polite">
+          <p class="ep-key" id="ep-key">&mdash;</p>
+          <p class="ep-label" id="ep-label">&mdash;</p>
+          <p class="ep-value" id="ep-value">&mdash;</p>
+          <p><span class="chip" id="ep-status">&mdash;</span></p>
+          <dl style="margin:0">
+            <dt data-i18n="method.ep.meaning"></dt><dd id="ep-meaning"></dd>
+            <dt data-i18n="method.ep.how"></dt><dd id="ep-how"></dd>
+            <dt data-i18n="method.ep.where"></dt><dd id="ep-where"></dd>
+            <dt data-i18n="method.ep.source"></dt><dd id="ep-source"></dd>
+          </dl>
+          <p class="ep-caveat" id="ep-caveat" hidden></p>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <div class="card card-soft">
+          <h3 data-i18n="method.t1.flagged.h"></h3>
+          <p class="small" data-i18n="method.t1.flagged.p"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="code" hidden>
+      <div class="wrap">
+        <h2 style="margin-top:0" data-i18n="method.t2.h"></h2>
+        <p data-i18n="method.t2.p"></p>
+        <pre class="card card-soft" style="overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6"><code>cd analysis
+pip install -r requirements.txt
+python3 analysis.py        # prints a summary, writes ../data/model.json
+
+cd ..
+python3 -m http.server     # then open http://localhost:8000</code></pre>
+        <h3 data-i18n="method.t2.downloads.h"></h3>
+        <p class="small" data-i18n="method.t2.downloads.p"></p>
+        <div class="downloads">
+          <a href="analysis/analysis.py" download>analysis.py <span>Python</span></a>
+          <a href="data/model.json" download>model.json <span>all results</span></a>
+          <a href="data/tariffs.json" download>tariffs.json <span>fee rules</span></a>
+        </div>
+
+        <h3 data-i18n="method.t2.models.h"></h3>
+        <ol>
+          <li data-i18n="method.t2.m1"></li><li data-i18n="method.t2.m2"></li>
+          <li data-i18n="method.t2.m3"></li><li data-i18n="method.t2.m4"></li>
+          <li data-i18n="method.t2.m5"></li><li data-i18n="method.t2.m6"></li>
+          <li data-i18n="method.t2.m7"></li><li data-i18n="method.t2.m8"></li>
+        </ol>
+        <p class="note">The fee engine in <code>assets/app.js</code> mirrors
+          <code>fee_for_schedule()</code> in <code>analysis/analysis.py</code> line for line. The
+          calculator the public uses and the model the paper argues from price the same rules the
+          same way; if one is edited, the other must be too.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="sources" hidden>
+      <div class="wrap">
+        <h2 style="margin-top:0" data-i18n="method.t3.h"></h2>
+        <p class="note" data-i18n="method.t3.note"></p>
+
+        <h3>Scholarly</h3>
+        <ul class="small">
+          <li>Aurazo, J., Banka, H., Frost, J., Kosse, A., &amp; Piveteau, T. (2024). <em>Central bank digital currencies and fast payment systems: Rivals or partners?</em> BIS Papers No. 151.</li>
+          <li>Besley, T., Coate, S., &amp; Loury, G. (1993). The economics of rotating savings and credit associations. <em>American Economic Review</em>, 83(4), 792&ndash;810.</li>
+          <li>Bidder, R., Jackson, T., &amp; Rottner, M. (2025). <em>CBDC and banks: Disintermediating fast and slow.</em> BIS Working Paper No. 1280.</li>
+          <li>Bouis, R., Gelos, G., Nakamura, F., Miettinen, P. A., Nier, E., &amp; Soderberg, G. (2024). <em>Central bank digital currencies and financial stability: Balance sheet analysis and policy choices.</em> IMF WP/2024/226.</li>
+          <li>Dianda, P., Thiombiano, N., &amp; Okey, M. K. N. (2025). Electronic money accessibility and financial inclusion in WAEMU countries. <em>Cogent Economics &amp; Finance</em>, 13(1), 2476089.</li>
+          <li>Ree, J. (2023). <em>Nigeria&rsquo;s eNaira, one year after.</em> IMF WP/2023/104.</li>
+        </ul>
+
+        <h3>Official and institutional</h3>
+        <ul class="small">
+          <li>BCEAO (2026). Communiqu&eacute; on electronic money transactions through PI&#8209;SPI, 2 October 2026; in force 2 November 2026. <strong>Primary source for the fee schedule used throughout this site.</strong></li>
+          <li>BCEAO (2026). <em>Rapport annuel 2025.</em> Nominal GDP and payment-system figures.</li>
+          <li>BCEAO (2026). <em>Rapport annuel sur la situation de l&rsquo;inclusion financi&egrave;re dans l&rsquo;UEMOA, 2025.</em></li>
+          <li>Commission Bancaire de l&rsquo;UMOA (2026). <em>Rapport annuel 2025</em>, published 27 August 2026. Banking resources, e-money accounts and float.</li>
+          <li>Eurostat. <em>GDP and main components per capita</em>, dataset nama_10_pc, released 30 July 2026.</li>
+          <li>European Central Bank (2024). Occasional Paper No. 346, and the Eurosystem workshop on calibrating the digital euro holding limit.</li>
+          <li>IMF (2026). <em>2026 discussions on common policies of the WAEMU</em>, PR26/166.</li>
+          <li>Bank for International Settlements and participating central banks (2024). <em>Central bank digital currencies: System design.</em></li>
+          <li>World Bank (2024). <em>Financial inclusion and SME finance in the WAEMU</em>, Project P181251.</li>
+        </ul>
+
+        <h3>Course reading</h3>
+        <ul class="small">
+          <li>Mishkin, F. S. (2022). <em>The economics of money, banking, and financial markets.</em> Pearson. Chapter 3 on the functions of money; the financial-intermediation chapters for the tontine argument.</li>
+        </ul>
+
+        <h3>Press, for communiqu&eacute; figures not yet mirrored in an English official release</h3>
+        <ul class="small">
+          <li>Ecofin Agency (2026). From free transfers to CFAF 8,000: BCEAO reworks its instant-payment promise.</li>
+          <li>Financial Afrik (2026). BCEAO makes PI&#8209;SPI mandatory and revises its fees; and the list of 175 authorised participants as of 30 September 2026.</li>
+          <li>Togo First (2026). BCEAO instant payment platform connects 30 million users in less than 10 months.</li>
+        </ul>
+
+        <p class="note">Source mix against the course requirement: at least eight credible sources,
+          including two scholarly papers (six here), one official institutional source (nine here),
+          one quantitative data source (Commission Bancaire and Eurostat), one course reading
+          (Mishkin), and one supporting a competing position &mdash; Dianda et al. (2025) find that
+          electronic money accessibility promotes inclusion, and Aurazo et al. (2024) set out where
+          a CBDC and a fast payment system are partners rather than rivals.</p>
+      </div>
+    </section>
+  </div>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span data-i18n="footer.course"></span>
+    <span data-i18n="footer.author"></span>
+    <span data-i18n="footer.disclaimer"></span>
+  </div>
+</footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
